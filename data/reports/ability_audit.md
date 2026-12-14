@@ -6,7 +6,7 @@ Audit source: `data/audits/ability_registry.json`
 
 | Status | Count |
 |---|---:|
-| implemented | 18 |
+| implemented | 19 |
 | partial | 5 |
 | placeholder | 11 |
 
@@ -24,6 +24,8 @@ Audit source: `data/audits/ability_registry.json`
 | ↳ tests |  |  |  | `tests/test_earth_rite.py` |
 | 土之印 | implemented | covered | `handle_earth_sigil` | 规范土之印生成、堆叠、离场和策动交互均作为公开战场状态实现。 |
 | ↳ tests |  |  |  | `tests/test_earth_rite.py`, `tests/test_activate.py` |
+| 证据 | implemented | covered | `handle_evidence` | 证据是护符标记。场上按护符张数计数，本回合策动次数单独记录，consume_evidence 从最左侧证据起逐张消失，数量不足时只消费现有张数。逐卡文字仍须写入结构化规则。 |
+| ↳ tests |  |  |  | `tests/test_evidence_mechanic.py` |
 | 觉醒 | placeholder | covered | `handle_overflow` | 最大PP派生状态、条件和表达式已实现；觉醒后的具体卡牌条款没有统一处理器，缺少结构化规则时保持可见。 |
 | ↳ tests |  |  |  | `tests/test_overflow.py`, `tests/test_mana_resources.py` |
 | 死灵术 | placeholder | covered | `handle_necromancy` | 墓场数原子支付和嵌套效果已实现；每张卡的支付值与收益必须由规则声明，未声明时报告占位。 |

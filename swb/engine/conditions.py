@@ -274,6 +274,8 @@ def evaluate_condition(cond: Condition | None, ctx: EvalContext | None) -> bool:
         return max(cost_counts.values(), default=0) >= cond.value
     elif t == ConditionType.CONTROLLER_MAX_MANA_AT_LEAST:
         return player.max_mana >= cond.value
+    elif t == ConditionType.CONTROLLER_MANA_AT_LEAST:
+        return player.mana >= cond.value
     elif t == ConditionType.OPPONENT_MAX_MANA_AT_LEAST:
         return opponent.max_mana >= cond.value
     elif t == ConditionType.CONTROLLER_DECK_HAS_NO_DUPLICATES:
@@ -301,6 +303,14 @@ def evaluate_condition(cond: Condition | None, ctx: EvalContext | None) -> bool:
         return player.earth_sigils >= cond.value
     elif t == ConditionType.OPPONENT_EARTH_SIGILS_AT_LEAST:
         return opponent.earth_sigils >= cond.value
+    elif t == ConditionType.CONTROLLER_EVIDENCE_AT_LEAST:
+        return player.evidence_count >= cond.value
+    elif t == ConditionType.OPPONENT_EVIDENCE_AT_LEAST:
+        return opponent.evidence_count >= cond.value
+    elif t == ConditionType.CONTROLLER_EVIDENCE_ACTIVATED_THIS_TURN_AT_LEAST:
+        return player.evidence_amulets_activated_this_turn >= cond.value
+    elif t == ConditionType.CONTROLLER_AMULETS_ACTIVATED_THIS_TURN_AT_LEAST:
+        return player.amulets_activated_this_turn >= cond.value
     elif t == ConditionType.CONTROLLER_EVOLUTIONS_THIS_MATCH_AT_LEAST:
         return player.followers_evolved_this_match >= cond.value
     elif t == ConditionType.OPPONENT_EVOLUTIONS_THIS_MATCH_AT_LEAST:
@@ -389,6 +399,22 @@ def evaluate_condition(cond: Condition | None, ctx: EvalContext | None) -> bool:
         if t is ConditionType.SOURCE_HEALTH_AT_MOST:
             return source_health <= cond.value
         return source_health >= cond.value
+    elif t in {
+        ConditionType.SOURCE_ATTACK_LESS_THAN_HEALTH,
+        ConditionType.SOURCE_ATTACK_GREATER_THAN_HEALTH,
+    }:
+        if isinstance(source, Unit):
+            source_attack, source_health = source.attack, source.health
+        elif ctx.source_snapshot is not None:
+            source_attack = ctx.source_snapshot.attack
+            source_health = ctx.source_snapshot.health
+        else:
+            return False
+        if source_attack is None or source_health is None:
+            return False
+        if t is ConditionType.SOURCE_ATTACK_LESS_THAN_HEALTH:
+            return source_attack < source_health
+        return source_attack > source_health
     elif t == ConditionType.SOURCE_HAS_KEYWORD:
         keyword = cond.keyword or ""
         if isinstance(source, Unit):
@@ -438,6 +464,16 @@ def evaluate_expression(expr: ValueExpression | None, ctx: EvalContext | None) -
     elif t == ExprType.MAX:
         vals = [evaluate_expression(v, ctx) for v in expr.values]
         return max(vals) if vals else 0
+    elif t == ExprType.DIVIDE_FLOOR:
+        vals = [evaluate_expression(v, ctx) for v in expr.values]
+        if len(vals) < 2:
+            return 0
+        result = vals[0]
+        for value in vals[1:]:
+            if value == 0:
+                return 0
+            result //= value
+        return result
 
     player = ctx.controller_player if ctx else None
     opponent = ctx.opponent_player if ctx else None
@@ -572,6 +608,14 @@ def evaluate_expression(expr: ValueExpression | None, ctx: EvalContext | None) -
         return player.earth_sigils if player else 0
     elif t == ExprType.OPPONENT_EARTH_SIGILS:
         return opponent.earth_sigils if opponent else 0
+    elif t == ExprType.CONTROLLER_EVIDENCE:
+        return player.evidence_count if player else 0
+    elif t == ExprType.OPPONENT_EVIDENCE:
+        return opponent.evidence_count if opponent else 0
+    elif t == ExprType.CONTROLLER_MAX_HEALTH:
+        return player.max_health if player else 0
+    elif t == ExprType.OPPONENT_MAX_HEALTH:
+        return opponent.max_health if opponent else 0
     elif t in {
         ExprType.CONTROLLER_DESTROYED_FOLLOWER_BASE_ATTACK_SUM_THIS_TURN,
         ExprType.CONTROLLER_DESTROYED_FOLLOWER_BASE_HEALTH_SUM_THIS_TURN,

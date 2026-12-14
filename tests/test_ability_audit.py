@@ -14,10 +14,10 @@ class AbilityAuditTests(unittest.TestCase):
         cls.report = build_ability_audit("data/audits/ability_registry.json")
 
     def test_every_registry_ability_has_reason_and_test_evidence(self):
-        self.assertEqual(self.report["summary"]["total"], 34)
+        self.assertEqual(self.report["summary"]["total"], 35)
         self.assertEqual(
             self.report["summary"]["statuses"],
-            {"implemented": 18, "partial": 5, "placeholder": 11},
+            {"implemented": 19, "partial": 5, "placeholder": 11},
         )
         for row in self.report["abilities"]:
             with self.subTest(keyword=row["keyword"]):
@@ -29,7 +29,7 @@ class AbilityAuditTests(unittest.TestCase):
     def test_primitive_support_does_not_upgrade_registry_status(self):
         self.assertEqual(
             self.report["summary"]["primitive_statuses"],
-            {"covered": 34},
+            {"covered": 35},
         )
         statuses = {
             row["keyword"]: row["status"]

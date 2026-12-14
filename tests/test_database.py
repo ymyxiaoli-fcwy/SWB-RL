@@ -37,7 +37,7 @@ class DatabaseTests(unittest.TestCase):
                 self.assertEqual(violations, [])
                 self.assertEqual(
                     connection.execute("SELECT COUNT(*) FROM abilities").fetchone()[0],
-                    34,
+                    35,
                 )
                 self.assertGreater(
                     connection.execute(

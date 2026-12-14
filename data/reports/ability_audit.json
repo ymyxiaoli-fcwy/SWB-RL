@@ -1,14 +1,14 @@
 {
   "audit_source": "data/audits/ability_registry.json",
   "summary": {
-    "total": 34,
+    "total": 35,
     "statuses": {
-      "implemented": 18,
+      "implemented": 19,
       "partial": 5,
       "placeholder": 11
     },
     "primitive_statuses": {
-      "covered": 34
+      "covered": 35
     }
   },
   "abilities": [
@@ -81,6 +81,20 @@
       "test_evidence": [
         "tests/test_earth_rite.py",
         "tests/test_activate.py"
+      ]
+    },
+    {
+      "keyword": "证据",
+      "status": "implemented",
+      "handler_name": "handle_evidence",
+      "primitive_status": "covered",
+      "events": [],
+      "aliases": [
+        "Clue"
+      ],
+      "reason": "证据是护符标记。场上按护符张数计数，本回合策动次数单独记录，consume_evidence 从最左侧证据起逐张消失，数量不足时只消费现有张数。逐卡文字仍须写入结构化规则。",
+      "test_evidence": [
+        "tests/test_evidence_mechanic.py"
       ]
     },
     {

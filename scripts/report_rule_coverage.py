@@ -118,6 +118,13 @@ PRIMITIVE_KEYWORD_MAP = OrderedDict([
         },
     ),
     (
+        "证据",
+        {
+            "primitive": "EVIDENCE keyword / CONSUME_EVIDENCE / evidence board count",
+            "covered": True,
+        },
+    ),
+    (
         "融合",
         {
             "primitive": "BeginFusion command / Fusion material state",

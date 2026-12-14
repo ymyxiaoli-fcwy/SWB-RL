@@ -405,10 +405,10 @@ class OfficialDatabaseAndAuditTests(unittest.TestCase):
                 "external_blocker": 0,
             },
         )
-        self.assertEqual(ability_audit["summary"]["total"], 34)
+        self.assertEqual(ability_audit["summary"]["total"], 35)
         self.assertEqual(
             ability_audit["summary"]["primitive_statuses"],
-            {"covered": 34},
+            {"covered": 35},
         )
 
         for card_id in CARD_IDS:

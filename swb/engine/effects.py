@@ -37,6 +37,7 @@ class ConditionType(str, Enum):
         "controller_hand_same_current_cost_count_at_least"
     )
     CONTROLLER_MAX_MANA_AT_LEAST = "controller_max_mana_at_least"
+    CONTROLLER_MANA_AT_LEAST = "controller_mana_at_least"
     OPPONENT_MAX_MANA_AT_LEAST = "opponent_max_mana_at_least"
     CONTROLLER_DECK_HAS_NO_DUPLICATES = "controller_deck_has_no_duplicates"
     TARGET_ATTACK_AT_MOST = "target_attack_at_most"
@@ -65,6 +66,16 @@ class ConditionType(str, Enum):
     )
     CONTROLLER_EARTH_SIGILS_AT_LEAST = "controller_earth_sigils_at_least"
     OPPONENT_EARTH_SIGILS_AT_LEAST = "opponent_earth_sigils_at_least"
+    CONTROLLER_EVIDENCE_AT_LEAST = "controller_evidence_at_least"
+    OPPONENT_EVIDENCE_AT_LEAST = "opponent_evidence_at_least"
+    CONTROLLER_EVIDENCE_ACTIVATED_THIS_TURN_AT_LEAST = (
+        "controller_evidence_activated_this_turn_at_least"
+    )
+    CONTROLLER_AMULETS_ACTIVATED_THIS_TURN_AT_LEAST = (
+        "controller_amulets_activated_this_turn_at_least"
+    )
+    SOURCE_ATTACK_LESS_THAN_HEALTH = "source_attack_less_than_health"
+    SOURCE_ATTACK_GREATER_THAN_HEALTH = "source_attack_greater_than_health"
     CONTROLLER_EVOLUTIONS_THIS_MATCH_AT_LEAST = "controller_evolutions_this_match_at_least"
     OPPONENT_EVOLUTIONS_THIS_MATCH_AT_LEAST = "opponent_evolutions_this_match_at_least"
     CONTROLLER_SUPER_EVOLUTION_UNLOCKED = "controller_super_evolution_unlocked"
@@ -121,6 +132,8 @@ class ExprType(str, Enum):
     OPPONENT_COMBO = "opponent_combo"
     CONTROLLER_EARTH_SIGILS = "controller_earth_sigils"
     OPPONENT_EARTH_SIGILS = "opponent_earth_sigils"
+    CONTROLLER_EVIDENCE = "controller_evidence"
+    OPPONENT_EVIDENCE = "opponent_evidence"
     CONTROLLER_DESTROYED_FOLLOWER_BASE_ATTACK_SUM_THIS_TURN = (
         "controller_destroyed_follower_base_attack_sum_this_turn"
     )
@@ -132,6 +145,9 @@ class ExprType(str, Enum):
     )
     CONTROLLER_ENTERED_FOLLOWER_COUNT = "controller_entered_follower_count"
     DISTRIBUTED_VALUE = "distributed_value"
+    DIVIDE_FLOOR = "divide_floor"
+    CONTROLLER_MAX_HEALTH = "controller_max_health"
+    OPPONENT_MAX_HEALTH = "opponent_max_health"
 
 
 @dataclass
@@ -174,6 +190,7 @@ class EffectKind(str, Enum):
     DAMAGE_UNIT = "damage_unit"
     DISTRIBUTE_DAMAGE = "distribute_damage"
     RESTORE_MANA = "restore_mana"
+    SPEND_MANA = "spend_mana"
     RESTORE_EVOLUTION_POINTS = "restore_evolution_points"
     RESTORE_SUPER_EVOLUTION_POINTS = "restore_super_evolution_points"
     CHANGE_MAX_MANA = "change_max_mana"
@@ -250,6 +267,7 @@ class EffectKind(str, Enum):
     ADD_SHADOWS = "add_shadows"
     ADD_EARTH_SIGILS = "add_earth_sigils"
     EARTH_RITE = "earth_rite"
+    CONSUME_EVIDENCE = "consume_evidence"
     CONSUME_FAITH = "consume_faith"
     GRANT_FAITH_ABILITY = "grant_faith_ability"
     GRANT_FAITH_MODE_SELECTION_BONUS = "grant_faith_mode_selection_bonus"
@@ -266,6 +284,8 @@ class EffectKind(str, Enum):
     RANDOM_CHOICE = "random_choice"
     RANDOM_DISTRIBUTE = "random_distribute"
     REPLAY_SOURCE_FANFARE = "replay_source_fanfare"
+    SWAP_HAND_STATS = "swap_hand_stats"
+    DESTROY_SAME_NAME = "destroy_same_name"
 
 
 class CandidateExtreme(str, Enum):
@@ -381,8 +401,14 @@ class DeckFilter:
     tribe_name: str | None = None
     life_min: int | None = None
     life_max: int | None = None
+    keyword: str | None = None
 
     def matches(self, card: CardDefinition) -> bool:
+        definition = getattr(card, "definition", card)
+        abilities = {
+            getattr(ability, "value", str(ability))
+            for ability in getattr(definition, "abilities", ())
+        }
         return (
             (self.card_type is None or card.card_type == self.card_type)
             and (self.class_id is None or card.class_id == self.class_id)
@@ -409,6 +435,7 @@ class DeckFilter:
                     and card.life <= self.life_max
                 )
             )
+            and (self.keyword is None or self.keyword in abilities)
         )
 
 

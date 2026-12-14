@@ -437,8 +437,8 @@ class EnvironmentTests(unittest.TestCase):
             )
 
     def test_all_documented_abilities_have_registered_handlers(self) -> None:
-        self.assertEqual(len(ABILITY_DEFINITIONS), 34)
-        self.assertEqual(len({item.keyword for item in ABILITY_DEFINITIONS}), 34)
+        self.assertEqual(len(ABILITY_DEFINITIONS), 35)
+        self.assertEqual(len({item.keyword for item in ABILITY_DEFINITIONS}), 35)
         self.assertIn(
             AbilityKeyword.BANE,
             normalize_abilities({"毁灭"}),

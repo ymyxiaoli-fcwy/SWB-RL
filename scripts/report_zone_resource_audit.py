@@ -114,6 +114,7 @@ EFFECT_CATEGORIES = {
     EffectKind.NECROMANCY: ("shadows_necromancy",),
     EffectKind.ADD_EARTH_SIGILS: ("earth_sigils",),
     EffectKind.EARTH_RITE: ("earth_sigils",),
+    EffectKind.CONSUME_EVIDENCE: ("banish",),
     EffectKind.SPELLBOOST_HAND: ("spellboost",),
     EffectKind.ADD_UNION_BURST_GAUGE: (
         "union_burst",
