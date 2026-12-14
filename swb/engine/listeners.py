@@ -29,6 +29,7 @@ LISTENER_EVENT_TYPES = frozenset({
     EventType.AMULET_ACTIVATED,
     EventType.CARD_DRAWN,
     EventType.CARD_DISCARDED,
+    EventType.CARD_BANISHED,
     EventType.CARD_FUSED,
     EventType.FOLLOWER_SUMMONED,
     EventType.FOLLOWER_EVOLVED,

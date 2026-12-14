@@ -78,6 +78,7 @@ RESOURCE_EFFECTS = frozenset({
     "add_earth_sigils",
     "add_shadows",
     "change_max_mana",
+    "consume_evidence",
     "consume_faith",
     "earth_rite",
     "faith",

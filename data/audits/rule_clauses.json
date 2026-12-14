@@ -7555,6 +7555,592 @@
       "official_source_retrieved_at": "2026-07-25",
       "official_ruling": "The official English, Japanese, and Simplified Chinese pages all state Storm and unrestricted attack targeting despite Ward; the official page contains no additional FAQ.",
       "notes": "以固有疾驰和可被失去所有能力关闭的通用ignores_ward被动实现。直接测试守护存在时可攻击主战者/守护/非守护随从、失去所有能力后的回退、非法攻击原子性及RL action mask精确一致。"
+    },
+    {
+      "card_id": 10914110,
+      "coverage": "exact",
+      "implemented_text": "【入场曲】选择对手的战场上的1个随从，对其造成4点伤害。【连击_3】改为对对手的战场上的所有随从造成4点伤害。\n【超进化时】本随从获得【疾驰】。",
+      "rule_version": 1,
+      "source_text_sha256": "30b3611562fb655651c17e3531914a7409c429ff574e418c4c83fde393042016",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "结构化规则覆盖全部印刷条款，并由 tests/test_real_rotation_popular_evidence_batch.py 引用该卡牌编号。"
+    },
+    {
+      "card_id": 10944120,
+      "coverage": "exact",
+      "implemented_text": "【入场曲】【模式】选择1个能力发动。\n（1）抽取1张卡牌。回复自己的主战者3点生命值。\n（2）使对手的战场上的所有随从-0/-4。\n【守护】\n【进化时】发动与【入场曲】相同的能力。",
+      "rule_version": 1,
+      "source_text_sha256": "8f2e60e6f57be8c6261a8902f45deb17e481a91db9c2fcbcb6dd43328d203e20",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "结构化规则覆盖全部印刷条款，并由 tests/test_real_rotation_popular_evidence_batch.py 引用该卡牌编号。"
+    },
+    {
+      "card_id": 10951120,
+      "coverage": "exact",
+      "implemented_text": "【谢幕曲】召唤1个『幽冥中尉』，使其+1/+0且获得【突进】，使其失去【谢幕曲】。",
+      "rule_version": 1,
+      "source_text_sha256": "6f96d8238fc16e74d1e7524c1f1e495af944d8b146d8cc23a617fac246406c82",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "结构化规则覆盖全部印刷条款，并由 tests/test_real_rotation_popular_evidence_batch.py 引用该卡牌编号。"
+    },
+    {
+      "card_id": 10952110,
+      "coverage": "exact",
+      "implemented_text": "【守护】\n【谢幕曲】破坏对手的战场上的随机1个随从。回复自己的主战者2点生命值。\n【结晶_2】【吟唱_4】\n【谢幕曲】召唤1个『渊底上校』。",
+      "rule_version": 1,
+      "source_text_sha256": "1e2312f39bd24c16cf8df9bcd9add44fbd1b65accd562bc1509740d34bdad29d",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "结晶为费用2、吟唱4的护符。随从谢幕曲破坏随机敌方随从并回复2；护符谢幕曲召唤本体。"
+    },
+    {
+      "card_id": 10952310,
+      "coverage": "exact",
+      "implemented_text": "发动1次「对对手的战场上的随机1个随从造成3点伤害。对所有主战者造成1点伤害」。\n【爆能强化_4】改为发动2次。",
+      "rule_version": 1,
+      "source_text_sha256": "dbb91dbfbd12a75106b814c6b38704c4db4bf758728c05c97dba50c4ebf2ed4b",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "结构化规则覆盖全部印刷条款，并由 tests/test_real_rotation_popular_evidence_batch.py 引用该卡牌编号。"
+    },
+    {
+      "card_id": 10953110,
+      "coverage": "exact",
+      "implemented_text": "【入场曲】对对手的战场上的所有随从造成3点伤害。对所有主战者造成3点伤害。\n【超进化时】抽取2张卡牌。对所有主战者造成1点伤害。",
+      "rule_version": 1,
+      "source_text_sha256": "7b2d4bb4766ba86c023ae8a94e94dfae997ef0b59664930ccb784b0aea3fa90b",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "结构化规则覆盖全部印刷条款，并由 tests/test_real_rotation_popular_evidence_batch.py 引用该卡牌编号。"
+    },
+    {
+      "card_id": 10962120,
+      "coverage": "exact",
+      "implemented_text": "【疾驰】\n【结晶_1】【吟唱_3】\n【谢幕曲】召唤1个『奇迹独角兔』。\n费用1【启动】本护符的倒计数-1。",
+      "rule_version": 1,
+      "source_text_sha256": "a78aff7d54ebfa74004e114ea3a6ed2ecd8ccbd54eb0b3d49ff9c3216b8d6a80",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "结晶为费用1、吟唱3的护符。随从本体只有疾驰；谢幕曲只在护符形态召唤本体。启动使倒计数-1。"
+    },
+    {
+      "card_id": 10974120,
+      "coverage": "exact",
+      "implemented_text": "【入场曲】召唤1个『击针看守』。\n自己的创造物·随从进入战场时，破坏对手的战场上的随机1个随从。\n【超进化时】发动与【入场曲】相同的能力。",
+      "rule_version": 1,
+      "source_text_sha256": "e32218a0d4fa8077ecd2f6e9bfe928fb00e77d33708cff634e4f4ba717afee9a",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "结构化规则覆盖全部印刷条款，并由 tests/test_real_rotation_popular_evidence_batch.py 引用该卡牌编号。"
+    },
+    {
+      "card_id": 11001110,
+      "coverage": "exact",
+      "implemented_text": "【入场曲】将1张『神域的物证』加入手牌。\n【突进】",
+      "rule_version": 1,
+      "source_text_sha256": "5f26fbd34374edcb6b6203d0ac110ba874289b4457627bc7b5e4c9bbd963427f",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "结构化规则覆盖全部印刷条款，并由 tests/test_real_rotation_popular_evidence_batch.py 引用该卡牌编号。"
+    },
+    {
+      "card_id": 11002110,
+      "coverage": "exact",
+      "implemented_text": "【入场曲】选择对手的战场上的1个随从，对其造成2点伤害。将1张『神域的物证』加入手牌。\n【进化时】发动与【入场曲】相同的能力。",
+      "rule_version": 1,
+      "source_text_sha256": "d3ad30c3f53a925ab68a4d92507d2c5a94504ed0d20c9ee9f11350a287009c77",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "结构化规则覆盖全部印刷条款，并由 tests/test_real_rotation_popular_evidence_batch.py 引用该卡牌编号。"
+    },
+    {
+      "card_id": 11012110,
+      "coverage": "exact",
+      "implemented_text": "本随从进入战场时，若自己的战场上的其他原始费用为1的卡牌的张数为2张或以上，则本随从+2/+1。\n【突进】",
+      "rule_version": 1,
+      "source_text_sha256": "5b296839df71bdb5da5f8d17f8c951021aff600f942ce3b0e8a95d6af3077f00",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "结构化规则覆盖全部印刷条款，并由 tests/test_real_rotation_popular_evidence_batch.py 引用该卡牌编号。"
+    },
+    {
+      "card_id": 11012310,
+      "coverage": "exact",
+      "implemented_text": "召唤1张『神域的物证』。使自己获得『纹章：鸟兽述怀』。\n【纹章_0】【吟唱_2】\n自己的回合开始时，召唤1个『好奇的老鼠』。",
+      "rule_version": 1,
+      "source_text_sha256": "68b1220176688d48235bfca7b91c9c6cd3f07dd96ba80503be3e3c6bb8f54cf1",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "吟唱2的回合开始召唤同时写在turn_start和到期效果上，使倒数在回合开始归零的那一次仍然召唤。"
+    },
+    {
+      "card_id": 11013110,
+      "coverage": "exact",
+      "implemented_text": "【入场曲】召唤1张『神域的物证』。\n【疾驰】\n【进化时】若自己的战场上的原始费用为1的卡牌的张数为2张或以上，则召唤1个『好奇的老鼠』。",
+      "rule_version": 1,
+      "source_text_sha256": "82a5a25465420b8816377ceb4e4cf19d32fe95c2fb5af11ce0d84552e10b022a",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "结构化规则覆盖全部印刷条款，并由 tests/test_real_rotation_popular_evidence_batch.py 引用该卡牌编号。"
+    },
+    {
+      "card_id": 11013310,
+      "coverage": "exact",
+      "implemented_text": "对对手的战场上的随机1个随从造成5点伤害。将1张『好奇的老鼠』加入手牌。若自己的战场上的原始费用为1的卡牌的张数为2张或以上，则使其获得【疾驰】。",
+      "rule_version": 1,
+      "source_text_sha256": "4ecdcdb05439ba35cc3e68f5ad7199986025f63977d4ba18e7cbc1366c1e5014",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "结构化规则覆盖全部印刷条款，并由 tests/test_real_rotation_popular_evidence_batch.py 引用该卡牌编号。"
+    },
+    {
+      "card_id": 11014110,
+      "coverage": "exact",
+      "implemented_text": "【入场曲】召唤1个『传心搭档犬』和1个『好奇的老鼠』。\n【超进化时】使自己的战场上的其他所有随从+2/+0。",
+      "rule_version": 1,
+      "source_text_sha256": "7f47112030693fb2562ba4cebda0e6220b3387e2144e45c3788c889d664b5db9",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "结构化规则覆盖全部印刷条款，并由 tests/test_real_rotation_popular_evidence_batch.py 引用该卡牌编号。"
+    },
+    {
+      "card_id": 11023310,
+      "coverage": "exact",
+      "implemented_text": "召唤1张『神域的物证』。若本回合中自己【启动】过证据·护符，则召唤1个『纯真卖报人』。",
+      "rule_version": 1,
+      "source_text_sha256": "9697aa6e0baee286675d0071547b510117ca58e511ad0398b4e75ac816c4872b",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "打出时召唤神域的物证，并用本回合证据护符启动次数决定是否召唤纯真卖报人。印刷文本里的启动是条件而不是本卡的策动；战场监听的then为空，避免给这张法术增加额外效果，同时让覆盖检查识别策动条款。"
+    },
+    {
+      "card_id": 11031120,
+      "coverage": "exact",
+      "implemented_text": "【入场曲】【模式】选择1个能力发动。\n（1）【土之秘术_1】对对手的战场上的随机1个随从造成2点伤害。\n（2）使自己的战场上的土之印+2。",
+      "rule_version": 1,
+      "source_text_sha256": "6fcc8b6e8c35a66997992765c709e5d00ca0ae301aafe2fafb99789aefacc0af",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "结构化规则覆盖全部印刷条款，并由 tests/test_real_rotation_popular_evidence_batch.py 引用该卡牌编号。"
+    },
+    {
+      "card_id": 11032110,
+      "coverage": "exact",
+      "implemented_text": "在手牌中发动。自己【启动】护符时，使本卡牌的费用-1。\n【入场曲】召唤1张『神域的物证』。\n自己【启动】护符时，回复自己的主战者1点生命值。",
+      "rule_version": 1,
+      "source_text_sha256": "30f12473f429c2bcc087b6efbc0ad4fb99120568419b40d73adfac0efda4389f",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "结构化规则覆盖全部印刷条款，并由 tests/test_real_rotation_popular_evidence_batch.py 引用该卡牌编号。"
+    },
+    {
+      "card_id": 11033310,
+      "coverage": "exact",
+      "implemented_text": "将1张『神域的物证』加入手牌。使自己获得『纹章：诺茵华薇儿的审讯』。\n【纹章_0】自己【启动】护符时，按顺序发动以下1个未发动的能力。\n（1）对对手的战场上的随机1个随从造成3点伤害。\n（2）回复自己的主战者2点生命值。\n（3）回复自己1点进化点。破坏本纹章。",
+      "rule_version": 1,
+      "source_text_sha256": "ef0c713a776176842ada25878269dabff8ab211058b845fe8014e0499b5abd47",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "结构化规则覆盖全部印刷条款，并由 tests/test_real_rotation_popular_evidence_batch.py 引用该卡牌编号。"
+    },
+    {
+      "card_id": 11034110,
+      "coverage": "exact",
+      "implemented_text": "【入场曲】召唤1张『神域的物证』。\n自己【启动】护符时，对对手的战场上的随机1个随从造成3点伤害。\n【进化时】使自己获得『纹章：迷歌侦探·诺茵华薇儿』。\n【纹章_0】自己【启动】护符时，自己的每回合中可触发1次，回复自己1点能量点。",
+      "rule_version": 1,
+      "source_text_sha256": "b02848c64f4dd64784f2f7d17c8001e99ec1684040821dd36a31bf785bb2bb7f",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "结构化规则覆盖全部印刷条款，并由 tests/test_real_rotation_popular_evidence_batch.py 引用该卡牌编号。"
+    },
+    {
+      "card_id": 11034120,
+      "coverage": "exact",
+      "implemented_text": "【入场曲】对对手的战场上的所有随从和对手的主战者分配X点伤害。X为自己的战场上的土之印数。",
+      "rule_version": 1,
+      "source_text_sha256": "4acdcdc522d90bd1f6a424ff0efca8cdedd7bf0e9dd8a03119b5257e963be76c",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "结构化规则覆盖全部印刷条款，并由 tests/test_real_rotation_popular_evidence_batch.py 引用该卡牌编号。"
+    },
+    {
+      "card_id": 11041110,
+      "coverage": "exact",
+      "implemented_text": "【突进】\n【谢幕曲】将1张『神域的物证』加入手牌。",
+      "rule_version": 1,
+      "source_text_sha256": "1a571bfec408d0e8766822fcc6817749ca6d85ca0f789493394150ee7d650177",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "结构化规则覆盖全部印刷条款，并由 tests/test_real_rotation_popular_evidence_batch.py 引用该卡牌编号。"
+    },
+    {
+      "card_id": 11043110,
+      "coverage": "exact",
+      "implemented_text": "【入场曲】若自己的手牌中有证据·护符，则舍弃其中随机1张。使自己的能量点最大值+1。\n【进化时】选择对手的战场上的1个随从，对其造成4点伤害。",
+      "rule_version": 1,
+      "source_text_sha256": "c4bc0dbf854111923862825c614e5b2793a75a05bc4d5b87b33e31ac5ecf0bda",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "英文文本把能量上限+1放在“手牌中有证据护符”的同一条件内；中文句号按英文官方效果实现。"
+    },
+    {
+      "card_id": 11044110,
+      "coverage": "exact",
+      "implemented_text": "【入场曲】使自己的牌组中的所有原始费用为4或以下的卡牌消失。舍弃自己的手牌中的所有证据·护符。发动X次「对对手的战场上的随机1个随从造成8点伤害」。X为因本能力舍弃的张数。\n【疾驰】",
+      "rule_version": 1,
+      "source_text_sha256": "c51ec621d1cdbbed5790bb87495ed6079ae03219d81adda611a2613b1e3f42f6",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "牌组消失后，按当时手牌中的证据护符张数逐张弃置并各造成1次8点伤害，次数等于被弃置的张数。"
+    },
+    {
+      "card_id": 11052310,
+      "coverage": "exact",
+      "implemented_text": "召唤1张『神域的物证』。将1张『神域的物证』加入手牌。",
+      "rule_version": 1,
+      "source_text_sha256": "4f56735908ec8c398bca61b6155fa23ecd6be6e8f92235a517b7a4eb24d63d6f",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "结构化规则覆盖全部印刷条款，并由 tests/test_real_rotation_popular_evidence_batch.py 引用该卡牌编号。"
+    },
+    {
+      "card_id": 11054120,
+      "coverage": "exact",
+      "implemented_text": "【守护】\n【谢幕曲】【唤灵_2】抽取1张卡牌。\n【进化时】使自己获得『纹章：末日变换·格莫瑞』。\n【纹章_0】自己的回合结束时，使自己的墓场+2。",
+      "rule_version": 1,
+      "source_text_sha256": "a4d2cb4ceae43643cd92f6f28d8faa6bb1299ae46b2ac908db3f44f4750c0ed1",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "结构化规则覆盖全部印刷条款，并由 tests/test_real_rotation_popular_evidence_batch.py 引用该卡牌编号。"
+    },
+    {
+      "card_id": 11062110,
+      "coverage": "exact",
+      "implemented_text": "【入场曲】将1张『地害之兔』加入手牌。\n【进化时】回复自己1点能量点。",
+      "rule_version": 1,
+      "source_text_sha256": "15e1843b4239ab4c25b2bae4482746972e0e262ea3ddfb1d26a25090d50ad642",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "结构化规则覆盖全部印刷条款，并由 tests/test_real_rotation_popular_evidence_batch.py 引用该卡牌编号。"
+    },
+    {
+      "card_id": 11062310,
+      "coverage": "exact",
+      "implemented_text": "召唤2个『地害之兔』。\n【爆能强化_8】改为召唤4个。",
+      "rule_version": 1,
+      "source_text_sha256": "760c8ac5ca688c491a2d8921f9f6bc42167026ce77dc0927ce10fee8daaf34b8",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "结构化规则覆盖全部印刷条款，并由 tests/test_real_rotation_popular_evidence_batch.py 引用该卡牌编号。"
+    },
+    {
+      "card_id": 11063110,
+      "coverage": "exact",
+      "implemented_text": "【入场曲】选择对手的战场上的1个随从，使其消失。召唤2个『地害之兔』。\n【超进化时】抽取2张卡牌。回复自己的主战者2点生命值。",
+      "rule_version": 1,
+      "source_text_sha256": "180e53e299acaa9d17bebc63f92ddc244fc7acb1068e94cfa01a7872d46f5d62",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "结构化规则覆盖全部印刷条款，并由 tests/test_real_rotation_popular_evidence_batch.py 引用该卡牌编号。"
+    },
+    {
+      "card_id": 11063310,
+      "coverage": "exact",
+      "implemented_text": "【模式】选择1个能力发动。\n（1）对对手的战场上的随机1个随从造成4点伤害。使自己获得『纹章：徒然的证言』。\n（2）召唤1个『地害之兔』。\n【纹章_0】【吟唱_2】\n自己的回合开始时，回复自己的主战者1点生命值。将1张『神域的物证』加入手牌。",
+      "rule_version": 1,
+      "source_text_sha256": "e98acde3c4b6f184d157e660541670f364da245f26051ce671c4df17fb88207d",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "吟唱2的回合开始效果同时写在turn_start和到期效果上。"
+    },
+    {
+      "card_id": 11064110,
+      "coverage": "exact",
+      "implemented_text": "【入场曲】选择对手的战场上的1个随从，使其消失。召唤1个『地害之兔』。\n【进化时】使自己获得『纹章：地害三恶·拉碧妲赫特』。\n【超进化时】使自己的『纹章：地害三恶·拉碧妲赫特』的倒计数+1。\n【纹章_0】【吟唱_1】\n自己的回合开始时，召唤1个『地害之兔』。",
+      "rule_version": 1,
+      "source_text_sha256": "68663f9bd826d5684bcace30d1963cd9740e9db808a444d63a715890ca4fb40b",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "吟唱1在下一次己方回合开始到期时召唤；超进化+1后，未到期的回合开始与最终到期各召唤一次。"
+    },
+    {
+      "card_id": 11071110,
+      "coverage": "exact",
+      "implemented_text": "【守护】\n【谢幕曲】将2张『神域的物证』加入手牌。",
+      "rule_version": 1,
+      "source_text_sha256": "d93115da07436bbb4e34627707c3c8b50ac7e49ae9786923d66a1605ade37d1f",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "结构化规则覆盖全部印刷条款，并由 tests/test_real_rotation_popular_evidence_batch.py 引用该卡牌编号。"
+    },
+    {
+      "card_id": 11072310,
+      "coverage": "exact",
+      "implemented_text": "【融合】护符\n与本卡牌【融合】时，召唤1张『神域的物证』。\n对对手的战场上的所有随从造成4点伤害。若已与本卡牌【融合】，则改为8点伤害。",
+      "rule_version": 1,
+      "source_text_sha256": "354a62186f3b59252887840689fd082ff8e034534c04ec89ff22afc1e833d2ef",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "结构化规则覆盖全部印刷条款，并由 tests/test_real_rotation_popular_evidence_batch.py 引用该卡牌编号。"
+    },
+    {
+      "card_id": 11073110,
+      "coverage": "exact",
+      "implemented_text": "【入场曲】将2张『神域的物证』加入手牌。\n自己【融合】护符时，破坏对手的战场上的随机1个随从。回复自己的主战者2点生命值。\n【守护】",
+      "rule_version": 1,
+      "source_text_sha256": "d623660bb7e1d2496a6ac2cce93696607435b07a1bebe70d029b5a0deaa952af",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "结构化规则覆盖全部印刷条款，并由 tests/test_real_rotation_popular_evidence_batch.py 引用该卡牌编号。"
+    },
+    {
+      "card_id": 11073310,
+      "coverage": "exact",
+      "implemented_text": "【融合】护符\n与本卡牌【融合】时，召唤1张『神域的物证』。\n回复自己的主战者2点生命值。使自己的战场上的证据-2，破坏对手的战场上的随机1个攻击力最大的随从。",
+      "rule_version": 1,
+      "source_text_sha256": "c15a303b83a7e23afeec146b80bec9d3ea7b2687a2b6e35ce2b8b8376f4103ba",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "回复2点始终发动。消费2张证据是破坏攻击力最高敌方随从的费用，证据不足时不消费也不破坏。"
+    },
+    {
+      "card_id": 11074120,
+      "coverage": "exact",
+      "implemented_text": "自己进行【融合】时，本随从获得【突进】。\n【谢幕曲】使自己获得『纹章：次元异客』。\n【超进化时】本随从获得【疾驰】。\n【纹章_0】【吟唱_2】\n自己进行【融合】时，本纹章的倒计数-1。\n【谢幕曲】召唤1个『次元异客』。",
+      "rule_version": 1,
+      "source_text_sha256": "ee99cb46839077665665b6c53126e6dbcb2e4fdfded101d5e0b3a6a77fb10f00",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "结构化规则覆盖全部印刷条款，并由 tests/test_real_rotation_popular_evidence_batch.py 引用该卡牌编号。"
+    },
+    {
+      "card_id": 11003210,
+      "coverage": "exact",
+      "implemented_text": "【证据】\n本卡牌在战场上消失时，回复自己的主战者2点生命值。\n费用1【启动】抽取1张卡牌。使自己的战场上的证据-1。",
+      "rule_version": 1,
+      "source_text_sha256": "d10fef458ed8c38e298f4d6ff4b087c8a7a3ce5444bc2b4cec09d00f9dba572a",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "印刷效果是本卡被放逐（消失）。监听 card_banished 且 source_relation 为 self。entity_left_play 同时覆盖破坏和返回，因此不用于这张卡。"
+    },
+    {
+      "card_id": 11021110,
+      "coverage": "exact",
+      "implemented_text": "在手牌中发动。自己【启动】证据·护符时，本随从的攻击力与生命值交换。本随从+1/+0。\n【爆能强化_4】召唤1个本随从的复制随从。\n【突进】\n【谢幕曲】召唤1张『神域的物证』。",
+      "rule_version": 1,
+      "source_text_sha256": "15759943c8e08c15b195d16024df1970e164d068adadc6c3526f7df7d93b7227",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "手牌中交换当前攻击与生命，再+1/+0。爆能强化4召唤完全相同复制。突进为常驻关键字。"
+    },
+    {
+      "card_id": 11022110,
+      "coverage": "exact",
+      "implemented_text": "在手牌中发动。自己【启动】证据·护符时，本随从的攻击力与生命值交换。本随从+1/+0。\n【入场曲】选择对手的战场上的1个随从，对其造成X点伤害。X为本随从的攻击力。召唤1张『神域的物证』。\n【进化时】召唤1个『纯真卖报人』。",
+      "rule_version": 1,
+      "source_text_sha256": "9263cc733167c344cc8f702ff62dd2b0f1734514d916431c49993e975300b82d",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "结构化规则覆盖全部印刷条款，并由 tests/test_real_rotation_popular_evidence_batch.py 引用该卡牌编号。"
+    },
+    {
+      "card_id": 11023110,
+      "coverage": "exact",
+      "implemented_text": "在手牌中发动。自己【启动】证据·护符时，本随从的攻击力与生命值交换。本随从+1/+0。\n【入场曲】召唤2个『纯真卖报人』，使其变为攻击力X/生命值Y。X/Y为本随从的攻击力/生命值。\n【进化时】使自己的战场上的其他所有随从获得【毁灭】。",
+      "rule_version": 1,
+      "source_text_sha256": "8ba3b79f10b1b858674d79f8aa66fb77941659923167eb1031b6e04e625eabe8",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "必杀不是本体常驻关键字，只在进化时授予其他己方随从。"
+    },
+    {
+      "card_id": 11024110,
+      "coverage": "exact",
+      "implemented_text": "在手牌中发动。自己【启动】证据·护符时，本随从的攻击力与生命值交换。本随从+1/+0。\n【入场曲】召唤1个本随从的复制随从。若本随从的攻击力小于生命值，则使复制随从获得【毁灭】。本随从获得【虹吸】。若攻击力大于生命值，则使复制随从获得【守护】。本随从获得【疾驰】。\n【突进】",
+      "rule_version": 1,
+      "source_text_sha256": "905ca66ab96e8b7cb54f068577f366c485175c4e700fc439f324cff6b851dc79",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "攻击力等于生命值时，复制随从和本体都不获得那两组关键字。突进始终保留。"
+    },
+    {
+      "card_id": 11032310,
+      "coverage": "exact",
+      "implemented_text": "召唤1张『神域的物证』。若本回合中自己【启动】过护符，则对对手的战场上的随机1个随从造成3点伤害。",
+      "rule_version": 1,
+      "source_text_sha256": "d50131655ec2a696fc5c05b827695ed89562c86ad1854959651e350c5b36173d",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "条件是本回合启动过任意护符，不限于证据。board 上的 amulet_activated 监听只用于让「策动」计入覆盖，实际伤害由回合计数判断。"
+    },
+    {
+      "card_id": 11043310,
+      "coverage": "exact",
+      "implemented_text": "【模式】选择2个能力发动。\n（1）召唤1个『好奇的老鼠』。\n（2）使自己的战场上的从左起的2个随从+1/+0。\n（3）将3张『神域的物证』加入手牌。\n（4）对对手的战场上的随机1个随从造成4点伤害。",
+      "rule_version": 1,
+      "source_text_sha256": "bc967039a2923c09b0ad9ceb308f3cfe4df451d9a68c3d8299f26f2c9482c40f",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "从左起的2个随从按当前战场顺序取最左侧最多2个。"
+    },
+    {
+      "card_id": 11054110,
+      "coverage": "exact",
+      "implemented_text": "【入场曲】召唤1个『怨灵』，使其获得【毁灭】。\n自己的卡牌在战场上消失时，若为自己的回合，则召唤1个『骸骨士兵』，使其+2/+4且获得【守护】。\n【进化时】将1张『听取遗言』加入手牌。",
+      "rule_version": 1,
+      "source_text_sha256": "d7b6163bbf5e38c03a42413dd267c9d58b239d0fe50047cf03d7af488e68337d",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "必杀只授予怨灵。己方卡牌被放逐且是自己回合时召唤骸骨士兵。守护是本体常驻关键字。"
+    },
+    {
+      "card_id": 11072110,
+      "coverage": "exact",
+      "implemented_text": "【入场曲】将2张『神域的物证』加入手牌。\n自己【融合】护符时，对对手的战场上的所有随从造成1点伤害。\n【进化时】抽取1张拥有【融合】的卡牌。",
+      "rule_version": 1,
+      "source_text_sha256": "3a6cb77f300865bfc685a04fc0068bbeb024d86001feffc214815cfbd5c0e9df",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "融合伤害监听任意己方护符融合。进化抽牌按卡牌能力关键字「融合」过滤牌组。"
+    },
+    {
+      "card_id": 11074110,
+      "coverage": "exact",
+      "implemented_text": "【融合】护符\n与本卡牌【融合】时，召唤1张『神域的物证』。\n【入场曲】选择对手的战场上的1个随从，破坏对手的战场上的所有与其同名的随从。若已与本卡牌【融合】，则使对手的主战者的生命值的最大值变为一半。",
+      "rule_version": 1,
+      "source_text_sha256": "49ffd06fdeff831cbc1a3ab3800d0d8b7e4fba95a1aee2622611473fe8cb0f51",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "同名随从被破坏而不是放逐。生命上限取当前上限的向下取整一半，且不会低于1。"
+    },
+    {
+      "card_id": 90001210,
+      "coverage": "exact",
+      "implemented_text": "【证据】\n费用1【启动】抽取1张卡牌。使自己的战场上的证据-1。",
+      "rule_version": 1,
+      "source_text_sha256": "c8f172b659f27b38f08d6668e8a39d2381e2b3929ebd2a011e8b1c6793f3fb76",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "结构化规则覆盖全部印刷条款，并由 tests/test_real_rotation_popular_evidence_batch.py 引用该卡牌编号。"
+    },
+    {
+      "card_id": 90074150,
+      "coverage": "exact",
+      "implemented_text": "【守护】\n【谢幕曲】回复自己的主战者2点生命值。",
+      "rule_version": 1,
+      "source_text_sha256": "ba913c1991300c2fb19a52520ec175eeef5fef56b7c755a6198ea3d882d94cd5",
+      "test_evidence": [
+        "tests/test_real_rotation_popular_evidence_batch.py"
+      ],
+      "notes": "结构化规则覆盖全部印刷条款，并由 tests/test_real_rotation_popular_evidence_batch.py 引用该卡牌编号。"
+    },
+    {
+      "card_id": 10931110,
+      "rule_version": 1,
+      "source_text_sha256": "cddaad145ea74ae1e434d5060d86eef36f05d796b300ea29e0328d69643a9eb5",
+      "test_evidence": ["tests/test_real_arena_meta_batch.py"]
+    },
+    {
+      "card_id": 10931310,
+      "source_text_sha256": "8aa3fa520c0be62963f68ae78f2274110cc4a0795dfa9ed108e09921be7cbe6a",
+      "test_evidence": ["tests/test_real_arena_meta_batch.py"]
+    },
+    {
+      "card_id": 10932110,
+      "source_text_sha256": "7a9f9aae6b3535701409255056b734763fa510995b4a3db30c40be1233f9714b",
+      "test_evidence": ["tests/test_real_arena_meta_batch.py"]
+    },
+    {
+      "card_id": 10932310,
+      "source_text_sha256": "a770b4aa5e99a00b26d7ab487bb198a7467d925df6f7fbcfb7c4b2628e032fc5",
+      "test_evidence": ["tests/test_real_arena_meta_batch.py"]
+    },
+    {
+      "card_id": 10933110,
+      "source_text_sha256": "f043f2378248aec4e466aa36cac64576ede2081ee885c5b604a18b7a424bff4e",
+      "test_evidence": ["tests/test_real_arena_meta_batch.py"]
+    },
+    {
+      "card_id": 10933310,
+      "source_text_sha256": "783250c571066e0940877d6bd0c6e2cc7d39c4168ad787c491541e53ba7cb549",
+      "test_evidence": ["tests/test_real_arena_meta_batch.py"]
+    },
+    {
+      "card_id": 10934110,
+      "source_text_sha256": "a1a3b5fc3c09955bfbda74c9e05019bab97bee297bbffd790191bcd96b609815",
+      "test_evidence": ["tests/test_real_arena_meta_batch.py"]
+    },
+    {
+      "card_id": 10954110,
+      "source_text_sha256": "2f9f3a90d7f4edc08b9f1c9efa801eedaa79f91cf16fe027fe2cd8dde2e0bbef",
+      "test_evidence": ["tests/test_real_arena_meta_batch.py"]
+    },
+    {
+      "card_id": 10954120,
+      "source_text_sha256": "160e7da8f93474296efa61b8d925089e1171e84cb2ef8b42740aea276706fd46",
+      "test_evidence": ["tests/test_real_arena_meta_batch.py"]
+    },
+    {
+      "card_id": 10924120,
+      "rule_version": 1,
+      "source_text_sha256": "68960e8144b28faa311a611b1505f779ad53ad60da1c7272e36219747467f243",
+      "test_evidence": ["tests/test_real_arena_league_completion_batch.py"]
+    },
+    {
+      "card_id": 11061110,
+      "rule_version": 1,
+      "source_text_sha256": "d0fb5e35929c6bb54647080896168fb31ce5c8ec7bef28835df55c10b2bdd3e2",
+      "test_evidence": ["tests/test_real_arena_league_completion_batch.py"]
     }
   ]
 }

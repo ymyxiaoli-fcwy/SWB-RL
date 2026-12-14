@@ -16,6 +16,7 @@ class AbilityKeyword(str, Enum):
     SPELLBOOST = "魔力增幅"
     EARTH_RITE = "土之秘术"
     EARTH_SIGIL = "土之印"
+    EVIDENCE = "证据"
     OVERFLOW = "觉醒"
     NECROMANCY = "死灵术"
     REANIMATE = "亡者召还"
@@ -135,6 +136,13 @@ ABILITY_DEFINITIONS = (
         (),
         "handle_earth_sigil",
         status=AbilityStatus.IMPLEMENTED,
+    ),
+    _definition(
+        AbilityKeyword.EVIDENCE,
+        (),
+        "handle_evidence",
+        status=AbilityStatus.IMPLEMENTED,
+        aliases=("Clue",),
     ),
     _definition(AbilityKeyword.OVERFLOW, (AbilityEvent.CHECK_PLAY,), "handle_overflow"),
     _definition(
@@ -294,6 +302,7 @@ RUNTIME_UNIT_KEYWORDS = frozenset(
         AbilityKeyword.BARRIER.value,
         AbilityKeyword.INTIMIDATE.value,
         AbilityKeyword.AURA.value,
+        AbilityKeyword.LAST_WORDS.value,
     }
 )
 
@@ -395,6 +404,9 @@ class AbilityHandlers:
             self._placeholder(context, AbilityKeyword.EARTH_RITE)
 
     def handle_earth_sigil(self, context: AbilityContext) -> None:
+        pass
+
+    def handle_evidence(self, context: AbilityContext) -> None:
         pass
 
     def handle_overflow(self, context: AbilityContext) -> None:

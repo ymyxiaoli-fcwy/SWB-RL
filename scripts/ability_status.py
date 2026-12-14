@@ -32,6 +32,7 @@ _PRIMITIVE_PATTERN_BY_KEYWORD = {
     AbilityKeyword.SPELLBOOST: "魔力增幅",
     AbilityKeyword.EARTH_RITE: "土之秘术|土之印",
     AbilityKeyword.EARTH_SIGIL: "土之秘术|土之印",
+    AbilityKeyword.EVIDENCE: "证据",
     AbilityKeyword.NECROMANCY: "死灵术|唤灵",
     AbilityKeyword.REANIMATE: "亡者召还",
     AbilityKeyword.STORM: "疾驰",

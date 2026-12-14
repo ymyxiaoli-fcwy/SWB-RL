@@ -406,7 +406,16 @@ def target_candidates(
             ]
             candidates = forced_candidates
 
-    candidates = apply_candidate_extreme(candidates, operation.candidate_extreme)
+    leftmost_limit = (
+        operation.target_count
+        if operation.candidate_extreme is CandidateExtreme.LEFTMOST
+        else None
+    )
+    candidates = apply_candidate_extreme(
+        candidates,
+        operation.candidate_extreme,
+        limit=leftmost_limit,
+    )
 
     return candidates
 
@@ -414,13 +423,16 @@ def target_candidates(
 def apply_candidate_extreme(
     candidates: list,
     extreme: CandidateExtreme | None,
+    *,
+    limit: int | None = None,
 ) -> list:
     """Keep every candidate tied at the requested current-state extreme."""
 
     if extreme is None or not candidates:
         return candidates
     if extreme is CandidateExtreme.LEFTMOST:
-        return candidates[:1]
+        count = 1 if limit is None else max(1, limit)
+        return candidates[:count]
     attribute = (
         "attack"
         if extreme in {CandidateExtreme.HIGHEST_ATTACK, CandidateExtreme.LOWEST_ATTACK}

@@ -453,7 +453,7 @@ class OfficialSourceAndAuditTests(unittest.TestCase):
         )
         self.assertEqual(
             ability_audit["summary"]["primitive_statuses"],
-            {"covered": 34},
+            {"covered": 35},
         )
 
 

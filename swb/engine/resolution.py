@@ -248,6 +248,13 @@ _SOURCE_CONDITION_TYPES = frozenset({
     ConditionType.SOURCE_EVOLVED,
     ConditionType.SOURCE_HAS_KEYWORD,
     ConditionType.SOURCE_CARD_TYPE_IS,
+    ConditionType.SOURCE_ATTACK_LESS_THAN_HEALTH,
+    ConditionType.SOURCE_ATTACK_GREATER_THAN_HEALTH,
+})
+
+_LEAVE_LISTENER_EVENTS = frozenset({
+    EventType.CARD_BANISHED,
+    EventType.ENTITY_LEFT_PLAY,
 })
 
 _SOURCE_EXPRESSION_TYPES = frozenset({
@@ -1721,9 +1728,15 @@ class GameEngine:
         if not self._extra_pp_is_pending(player):
             return
         if player.mana < 1:
-            raise IllegalCommand(
-                "Pending Extra PP has no refundable mana remaining"
+            # The provisional Extra PP point was already spent by a non-play
+            # cost (for example spend_mana). Treat it as consumed.
+            player.extra_pp_pending = False
+            player.extra_pp_uses += 1
+            self._log(
+                player_index,
+                f"额外PP已被效果消耗（累计 {player.extra_pp_uses} 次）",
             )
+            return
         before = player.mana
         player.mana -= 1
         player.extra_pp_available = True
@@ -1883,6 +1896,9 @@ class GameEngine:
         )
         player.mana -= definition.cost
         amulet.activated_turn = self.turn
+        player.amulets_activated_this_turn += 1
+        if amulet.has_keyword(AbilityKeyword.EVIDENCE):
+            player.evidence_amulets_activated_this_turn += 1
         self._log(
             self.current_player,
             f"策动 {amulet.definition.name}（{definition.cost}费）",
@@ -2245,6 +2261,7 @@ class GameEngine:
         return unit
 
     def _apply_initial_keyword_overrides(self, unit: Unit) -> None:
+        self._grant_declared_intrinsic_keywords(unit)
         excluded = self.rulebook.non_intrinsic_keywords(
             unit.definition.card_id
         )
@@ -2252,6 +2269,16 @@ class GameEngine:
             return
         unit.removed_keywords.update(excluded)
         unit._synchronize_keyword_state()
+
+    def _grant_declared_intrinsic_keywords(self, card: Unit | HandCard) -> None:
+        """Give printed keywords that the card table did not store."""
+        if card.definition.card_type != "随从":
+            return
+        excluded = self.rulebook.non_intrinsic_keywords(card.definition.card_id)
+        for keyword in self.rulebook.intrinsic_keywords_for(card.definition.card_id):
+            if keyword in excluded or card.has_keyword(keyword):
+                continue
+            card.add_keyword(keyword)
 
     def _apply_initial_passives(self, unit: Unit) -> None:
         attacks_per_turn = self.rulebook.attacks_per_turn(
@@ -3968,6 +3995,10 @@ class GameEngine:
             "followers_evolved_this_match": player.followers_evolved_this_match,
             "cards_played_this_turn": player.cards_played_this_turn,
             "follower_attacks_this_turn": player.follower_attacks_this_turn,
+            "evidence_amulets_activated_this_turn": (
+                player.evidence_amulets_activated_this_turn
+            ),
+            "amulets_activated_this_turn": player.amulets_activated_this_turn,
             "followers_destroyed_this_turn": (
                 player.followers_destroyed_this_turn
             ),
@@ -4652,6 +4683,7 @@ class GameEngine:
             deck_filter.tribe_name,
             deck_filter.life_min,
             deck_filter.life_max,
+            deck_filter.keyword,
         )
 
     def _board_filter_fingerprint(
@@ -7143,6 +7175,7 @@ class GameEngine:
             )
         if consuming_operation.kind in {
             EffectKind.BANISH_SAME_NAME,
+            EffectKind.DESTROY_SAME_NAME,
             EffectKind.COPY_TO_HAND,
             EffectKind.SUMMON_COPY,
         }:
@@ -7856,6 +7889,8 @@ class GameEngine:
         self._log(player_index, "结束回合")
         self.players[player_index].cards_played_this_turn = 0
         self.players[player_index].follower_attacks_this_turn = 0
+        self.players[player_index].evidence_amulets_activated_this_turn = 0
+        self.players[player_index].amulets_activated_this_turn = 0
         self.players[player_index].mana = min(
             self.players[player_index].mana,
             self.players[player_index].max_mana,
@@ -8208,6 +8243,8 @@ class GameEngine:
         player.cards_played_this_turn = 0
         player.follower_attacks_this_turn = 0
         player.followers_destroyed_this_turn = 0
+        player.evidence_amulets_activated_this_turn = 0
+        player.amulets_activated_this_turn = 0
         player.max_mana = min(self.config.max_mana, player.max_mana + 1)
         player.mana = player.max_mana
         self._begin_last_words_deferral()
@@ -8750,6 +8787,7 @@ class GameEngine:
                         "card_name_filter": None if deck_filter is None else deck_filter.card_name,
                         "life_min_filter": None if deck_filter is None else deck_filter.life_min,
                         "life_max_filter": None if deck_filter is None else deck_filter.life_max,
+                        "keyword_filter": None if deck_filter is None else deck_filter.keyword,
                     },
                 )
             )
@@ -9265,6 +9303,16 @@ class GameEngine:
                 frame.controller,
                 f"{name} {frame.label}回复 {restored} 点能量",
             )
+        elif effect.kind is EffectKind.SPEND_MANA:
+            spent = min(player.mana, effect.amount)
+            if spent > 0:
+                # Effect spends can consume the provisional Extra PP point.
+                self._commit_extra_pp_for_cost(frame.controller, spent)
+            player.mana -= spent
+            self._log(
+                frame.controller,
+                f"{name} {frame.label}消耗 {spent} 点能量",
+            )
         elif effect.kind in {
             EffectKind.RESTORE_EVOLUTION_POINTS,
             EffectKind.RESTORE_SUPER_EVOLUTION_POINTS,
@@ -9353,7 +9401,7 @@ class GameEngine:
             previous_max = target_player.max_health
             previous_health = target_player.health
             target_player.max_health = (
-                effect.amount
+                max(1, effect.amount)
                 if effect.kind is EffectKind.SET_LEADER_MAX_HEALTH
                 else max(1, previous_max + effect.amount)
             )
@@ -9455,6 +9503,8 @@ class GameEngine:
                 frame.controller,
                 f"属性变化 {effect.amount}/{effect.secondary_amount}",
             )
+        elif effect.kind is EffectKind.SWAP_HAND_STATS:
+            self._execute_swap_hand_stats(effect, frame, target_id)
         elif effect.kind is EffectKind.BUFF_HAND_CARD:
             owner, hand_card = self._find_hand_card_with_owner(target_id)
             expected_owner = (
@@ -9605,6 +9655,8 @@ class GameEngine:
             self._execute_banish(target_id, frame)
         elif effect.kind is EffectKind.BANISH_SAME_NAME:
             self._execute_banish_same_name(effect, frame, target_id)
+        elif effect.kind is EffectKind.DESTROY_SAME_NAME:
+            self._execute_destroy_same_name(effect, frame, target_id)
         elif effect.kind is EffectKind.ADD_CARD:
             self._execute_add_card(effect, frame)
         elif effect.kind is EffectKind.ADD_CARD_TO_DECK:
@@ -9709,6 +9761,8 @@ class GameEngine:
             self._execute_add_earth_sigils(effect, frame)
         elif effect.kind is EffectKind.EARTH_RITE:
             self._execute_earth_rite(effect, frame)
+        elif effect.kind is EffectKind.CONSUME_EVIDENCE:
+            self._execute_consume_evidence(effect, frame)
         elif effect.kind is EffectKind.CONSUME_FAITH:
             self._execute_consume_faith(effect, frame)
         elif effect.kind is EffectKind.GRANT_FAITH_ABILITY:
@@ -12814,6 +12868,55 @@ class GameEngine:
                 return card
         return None
 
+    def _departed_board_listener(
+        self,
+        event: GameEvent,
+    ) -> tuple[int, int, CardDefinition] | None:
+        """A board card that already left, if it still has a self/any listener.
+
+        Leave events are emitted after the card is removed, so the normal
+        zone scan cannot see a listener whose source is the card that left.
+        """
+        if event.type not in _LEAVE_LISTENER_EVENTS:
+            return None
+        source = event.metadata.get("source")
+        definition = event.metadata.get("definition")
+        entity_id = event.source_id
+        if isinstance(source, (Unit, Amulet)):
+            if source.entity_id != event.source_id:
+                return None
+            if isinstance(source, Unit) and source.printed_abilities_removed:
+                return None
+            definition = source.definition
+            entity_id = source.entity_id
+        if not isinstance(definition, CardDefinition) or not isinstance(entity_id, int):
+            return None
+        metadata_card_id = event.metadata.get("card_id")
+        if (
+            isinstance(metadata_card_id, int)
+            and metadata_card_id != definition.card_id
+        ):
+            return None
+        owner = event.metadata.get("owner", event.player_index)
+        if owner not in (0, 1):
+            return None
+        if any(
+            entity.entity_id == entity_id
+            for entity in self.players[owner].board
+        ):
+            return None
+        if not any(
+            listener.zone is ListenerZone.BOARD
+            and listener.event is event.type
+            and listener.source_relation in {
+                SourceRelation.SELF,
+                SourceRelation.ANY,
+            }
+            for listener in self.rulebook.listeners_for(definition.card_id)
+        ):
+            return None
+        return owner, entity_id, definition
+
     def _listener_source_records(
         self,
         event: GameEvent,
@@ -12835,6 +12938,10 @@ class GameEngine:
                 (1, index, 0, card.entity_id, card.definition)
                 for index, card in enumerate(self._hand_cards(owner))
             )
+            departed = self._departed_board_listener(event)
+            if departed is not None and departed[0] == owner:
+                _, entity_id, definition = departed
+                zone_sources.append((0, 10**9, 0, entity_id, definition))
             for sequence, subtype, entity_id in self._leader_area_listener_sources(
                 owner
             ):
@@ -12879,6 +12986,15 @@ class GameEngine:
                     self.rulebook.listeners_for(source_card.card_id)
                 ):
                     if definition.zone is not zone or definition.event is not event.type:
+                        continue
+                    if (
+                        zone is ListenerZone.BOARD
+                        and definition.source_relation is SourceRelation.OTHER
+                        and not any(
+                            entity.entity_id == entity_id
+                            for entity in player.board
+                        )
+                    ):
                         continue
                     if not self._listener_scope_matches(
                         owner,
@@ -12958,6 +13074,10 @@ class GameEngine:
             entity_id = record["source_entity_id"]
             card_id = record["source_card_id"]
             definition_index = record["definition_index"]
+            definitions = self.rulebook.listeners_for(card_id)
+            if definition_index >= len(definitions):
+                continue
+            definition = definitions[definition_index]
             source_card = self._listener_source_definition(
                 owner,
                 zone,
@@ -12965,11 +13085,44 @@ class GameEngine:
                 card_id,
             )
             if source_card is None:
+                metadata = batch.get("event_metadata")
+                event_type = batch.get("event_type")
+                source = (
+                    metadata.get("source")
+                    if isinstance(metadata, dict)
+                    else None
+                )
+                departed_definition = (
+                    metadata.get("definition")
+                    if isinstance(metadata, dict)
+                    else None
+                )
+                if isinstance(source, (Unit, Amulet)):
+                    departed_definition = source.definition
+                if (
+                    zone == ListenerZone.BOARD.value
+                    and event_type in {
+                        EventType.CARD_BANISHED.value,
+                        EventType.ENTITY_LEFT_PLAY.value,
+                    }
+                    and definition.source_relation in {
+                        SourceRelation.SELF,
+                        SourceRelation.ANY,
+                    }
+                    and isinstance(departed_definition, CardDefinition)
+                    and departed_definition.card_id == card_id
+                    and (
+                        not isinstance(source, Unit)
+                        or not source.printed_abilities_removed
+                    )
+                    and (
+                        not isinstance(source, (Unit, Amulet))
+                        or source.entity_id == entity_id
+                    )
+                ):
+                    source_card = departed_definition
+            if source_card is None:
                 continue
-            definitions = self.rulebook.listeners_for(card_id)
-            if definition_index >= len(definitions):
-                continue
-            definition = definitions[definition_index]
             if not self._listener_can_activate(
                 entity_id,
                 card_id,
@@ -14266,6 +14419,44 @@ class GameEngine:
             label="土之秘术",
         )
 
+    def _evidence_amulets(self, player_index: int) -> list[Amulet]:
+        return [
+            entity
+            for entity in self.players[player_index].board
+            if isinstance(entity, Amulet)
+            and entity.has_keyword(AbilityKeyword.EVIDENCE)
+        ]
+
+    def _execute_consume_evidence(
+        self,
+        effect: EffectOperation,
+        frame: EffectFrame,
+    ) -> None:
+        amount = effect.amount
+        if amount <= 0:
+            return
+        consumed = 0
+        controller = frame.controller
+        while consumed < amount:
+            amulets = self._evidence_amulets(controller)
+            if not amulets:
+                break
+            target = amulets[0]
+            self._banish_board_entity(target, controller)
+            if target in self.players[controller].board:
+                break
+            consumed += 1
+        if consumed < amount:
+            self._log(
+                controller,
+                f"{frame.source_name} 消费证据 {consumed}/{amount}：场上证据不足",
+            )
+        else:
+            self._log(
+                controller,
+                f"{frame.source_name} 消费证据 {consumed}/{amount}",
+            )
+
     def _execute_consume_faith(
         self,
         effect: EffectOperation,
@@ -14621,6 +14812,60 @@ class GameEngine:
         entity = self._find_board_entity(target_id)
         owner = self._entity_owner(entity.entity_id)
         self._banish_board_entity(entity, owner)
+
+    def _execute_swap_hand_stats(
+        self,
+        effect: EffectOperation,
+        frame: EffectFrame,
+        target_id: int | None,
+    ) -> None:
+        owner, hand_card = self._find_hand_card_with_owner(target_id)
+        if owner != frame.controller:
+            raise IllegalCommand(
+                "Hand stat swap target belongs to the wrong player"
+            )
+        if (
+            hand_card.card_type != "随从"
+            or hand_card.attack is None
+            or hand_card.life is None
+        ):
+            raise IllegalCommand("Hand stat swap target must be a follower")
+        attack = hand_card.life
+        health = hand_card.attack
+        hand_card.set_stats(
+            attack=attack,
+            health=health,
+            modifier_id=self._allocate_modifier_id(),
+        )
+        self._log(
+            frame.controller,
+            f"{hand_card.name} 攻击力与生命值交换为 "
+            f"{hand_card.attack}/{hand_card.life}",
+        )
+
+    def _execute_destroy_same_name(
+        self,
+        effect: EffectOperation,
+        frame: EffectFrame,
+        target_id: int | None,
+    ) -> None:
+        snapshot = self._bound_snapshot_for_effect(effect, frame, target_id)
+        if snapshot is None:
+            return
+        opponent = 1 - frame.controller
+        matching = tuple(
+            entity
+            for entity in self.players[opponent].board
+            if isinstance(entity, Unit)
+            and entity.definition.name == snapshot.card_name
+        )
+        for entity in matching:
+            self._attempt_effect_destroy_unit(
+                entity,
+                controller=frame.controller,
+                source_entity_id=frame.source_entity_id,
+                source_card_id=frame.source_card_id,
+            )
 
     def _execute_banish_same_name(
         self,
@@ -16506,6 +16751,14 @@ class GameEngine:
                 ("cards_played_this_turn", player.cards_played_this_turn),
                 ("follower_attacks_this_turn", player.follower_attacks_this_turn),
                 ("followers_destroyed_this_turn", player.followers_destroyed_this_turn),
+                (
+                    "evidence_amulets_activated_this_turn",
+                    player.evidence_amulets_activated_this_turn,
+                ),
+                (
+                    "amulets_activated_this_turn",
+                    player.amulets_activated_this_turn,
+                ),
                 ("cooperation", player.cooperation),
                 ("shadows", player.shadows),
             ):
@@ -17960,6 +18213,15 @@ class GameEngine:
                                 card_id,
                             )
                         )
+            departed = self._departed_board_listener(event)
+            if departed is not None:
+                owner, entity_id, definition = departed
+                listener_sources.append((
+                    owner,
+                    ListenerZone.BOARD.value,
+                    entity_id,
+                    definition.card_id,
+                ))
             event = replace(
                 event,
                 listener_sources=tuple(listener_sources),
@@ -18176,7 +18438,7 @@ class GameEngine:
         source_origin: CardOrigin | None = None,
         fused_material_ids: tuple[int, ...] = (),
     ) -> HandCard:
-        return HandCard(
+        hand_card = HandCard(
             definition=definition,
             entity_id=entity_id,
             spellboost_cost_reduction=self.rulebook.spellboost_cost_reduction(
@@ -18190,6 +18452,8 @@ class GameEngine:
                 self.rulebook.non_intrinsic_keywords(definition.card_id)
             ),
         )
+        self._grant_declared_intrinsic_keywords(hand_card)
+        return hand_card
 
     def _hand_cards(self, player_index: int) -> list[HandCard]:
         self._ensure_entity_ids()

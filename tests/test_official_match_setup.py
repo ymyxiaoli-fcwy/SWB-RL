@@ -225,6 +225,47 @@ class OfficialTurnOrderAndExtraPPTests(unittest.TestCase):
         self.assertTrue(second.extra_pp_available)
         self.assertEqual(second.extra_pp_uses, 0)
 
+    def test_pending_extra_pp_spent_by_effects_is_consumed_at_end_of_turn(self):
+        # Training may skip per-step invariants; guard the refund path when a
+        # non-play cost already drained the provisional Extra PP point.
+        game = GameEngine(
+            deck(),
+            deck(100),
+            class_a=1,
+            class_b=1,
+            seed=7,
+            config=GameConfig(validate_invariants=False),
+        )
+        game.reset(seed=7)
+        game.apply(EndTurn(0))
+        second = game.players[1]
+
+        game.apply(UseExtraPP(1))
+        self.assertTrue(second.extra_pp_pending)
+        second.mana = 0
+        game.apply(EndTurn(1))
+
+        self.assertFalse(second.extra_pp_pending)
+        self.assertEqual(second.extra_pp_uses, 1)
+        self.assertFalse(second.extra_pp_available)
+
+    def test_spend_mana_style_cost_commits_provisional_extra_pp(self):
+        game = engine(starting_player=0)
+        game.apply(EndTurn(0))
+        second = game.players[1]
+
+        game.apply(UseExtraPP(1))
+        spent = second.mana
+        game._commit_extra_pp_for_cost(1, spent)
+        second.mana -= spent
+
+        self.assertEqual(second.mana, 0)
+        self.assertFalse(second.extra_pp_pending)
+        self.assertEqual(second.extra_pp_uses, 1)
+        game.apply(EndTurn(1))
+        self.assertEqual(second.extra_pp_uses, 1)
+        self.assertFalse(second.extra_pp_available)
+
     def test_extra_pp_unlock_query_is_exact_and_read_only(self):
         game = engine(starting_player=0)
         game.apply(EndTurn(0))

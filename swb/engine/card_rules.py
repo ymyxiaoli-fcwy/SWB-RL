@@ -162,6 +162,8 @@ _SOURCE_DEPENDENT_CONDITIONS = frozenset({
     ConditionType.SOURCE_CARD_TYPE_IS,
     ConditionType.SOURCE_FUSION_COUNT_AT_LEAST,
     ConditionType.SOURCE_SPELLBOOST_COUNT_AT_LEAST,
+    ConditionType.SOURCE_ATTACK_LESS_THAN_HEALTH,
+    ConditionType.SOURCE_ATTACK_GREATER_THAN_HEALTH,
 })
 
 _UNSUPPORTED_PRESELECTED_TARGET_FIELDS = frozenset({
@@ -3122,6 +3124,7 @@ def _parse_operation(
         raw_target = raw.get("target", "own_leader" if kind in (
             EffectKind.ADD_EARTH_SIGILS,
             EffectKind.EARTH_RITE,
+            EffectKind.CONSUME_EVIDENCE,
             EffectKind.CONSUME_FAITH,
             EffectKind.GRANT_FAITH_ABILITY,
             EffectKind.GRANT_FAITH_MODE_SELECTION_BONUS,
@@ -3440,7 +3443,18 @@ def _parse_operation(
         or raw_target_count_expr is not None
         or bool(duplicate_fields)
     )
-    if has_multi_target_fields and target not in _MULTI_TARGET_TARGETS:
+    leftmost_limited = (
+        candidate_extreme is CandidateExtreme.LEFTMOST
+        and target in _BOARD_EXTREME_TARGETS
+        and raw_target_count is not None
+        and raw_target_count_expr is None
+        and not duplicate_fields
+    )
+    if (
+        has_multi_target_fields
+        and target not in _MULTI_TARGET_TARGETS
+        and not leftmost_limited
+    ):
         raise ValueError(
             f"{error_prefix}: multi-target fields require a selected or "
             "random board target (selected own_hand is also supported), "
@@ -3599,7 +3613,7 @@ def _parse_operation(
                 f"{source_file}/target card {card_id}: "
                 f"{kind.value} requires a leader target"
             )
-        if (
+        if amount_expr is None and (
             raw_amount is None
             or isinstance(raw_amount, bool)
             or not isinstance(raw_amount, int)
@@ -3616,9 +3630,9 @@ def _parse_operation(
                 f"{source_file}/amount card {card_id}: "
                 f"{kind.value} requires "
                 + (
-                    "a positive integer amount"
+                    "a positive integer or dynamic expression amount"
                     if kind is EffectKind.SET_LEADER_MAX_HEALTH
-                    else "a non-zero integer amount"
+                    else "a non-zero integer or dynamic expression amount"
                 )
             )
 
@@ -3981,10 +3995,10 @@ def _parse_operation(
             f"{source_file}/amount card {card_id}: halve_round_up derives "
             "its value from the card's current cost"
         )
-    if kind is EffectKind.BANISH_SAME_NAME:
+    if kind in {EffectKind.BANISH_SAME_NAME, EffectKind.DESTROY_SAME_NAME}:
         if target is not TargetKind.PREVIOUS_TARGET:
             raise ValueError(
-                f"{source_file}/target card {card_id}: banish_same_name "
+                f"{source_file}/target card {card_id}: {kind.value} "
                 "requires target 'previous_target'"
             )
     if kind is EffectKind.ADD_CARD:
@@ -4405,6 +4419,24 @@ def _parse_operation(
                 "requires target 'own_leader'"
             )
 
+    if kind is EffectKind.CONSUME_EVIDENCE:
+        if raw_amount is None:
+            raw_amount = 1
+        if (
+            isinstance(raw_amount, bool)
+            or not isinstance(raw_amount, int)
+            or raw_amount <= 0
+        ):
+            raise ValueError(
+                f"{source_file}/amount card {card_id}: consume_evidence "
+                f"requires a positive integer amount, got {raw_amount!r}"
+            )
+        if target is not TargetKind.OWN_LEADER:
+            raise ValueError(
+                f"{source_file}/target card {card_id}: consume_evidence "
+                "requires target 'own_leader'"
+            )
+
     faith_ops: tuple = ()
     faith_id = raw.get("faith_id")
     faith_ability_id = raw.get("ability_id")
@@ -4797,6 +4829,19 @@ def _parse_operation(
             f"({deck_life_min}) must not exceed life_max_filter "
             f"({deck_life_max})"
         )
+    deck_keyword = raw.get("keyword_filter")
+    if deck_keyword is not None:
+        if not isinstance(deck_keyword, str) or not deck_keyword:
+            raise ValueError(
+                f"{source_file}/keyword_filter card {card_id}: "
+                "must be a non-empty string"
+            )
+        try:
+            deck_keyword = normalize_keyword_name(deck_keyword, strict=True)
+        except ValueError as exc:
+            raise ValueError(
+                f"{source_file}/keyword_filter card {card_id}: {exc}"
+            ) from exc
     operation_board_filter = _parse_board_filter(
         raw,
         source_path=source_file,
@@ -5103,6 +5148,31 @@ def _parse_operation(
                 f"{source_file}/hand_filter card {card_id}: buff_hand_card "
                 "requires card_type='随从'"
             )
+    if kind is EffectKind.SWAP_HAND_STATS:
+        if target not in {
+            TargetKind.SELF,
+            TargetKind.OWN_HAND,
+            TargetKind.RANDOM_OWN_HAND,
+            TargetKind.ALL_OWN_HAND,
+            TargetKind.PREVIOUS_TARGET,
+        }:
+            raise ValueError(
+                f"{source_file}/target card {card_id}: swap_hand_stats requires "
+                "a hand target"
+            )
+        if target is TargetKind.SELF and not _allow_hand_self:
+            raise ValueError(
+                f"{source_file}/target card {card_id}: swap_hand_stats target "
+                "'self' is only valid inside a hand listener"
+            )
+        if (
+            target not in {TargetKind.SELF, TargetKind.PREVIOUS_TARGET}
+            and (hand_filter is None or hand_filter.card_type != "随从")
+        ):
+            raise ValueError(
+                f"{source_file}/hand_filter card {card_id}: swap_hand_stats "
+                "requires card_type='随从'"
+            )
     if (
         kind
         in {
@@ -5190,6 +5260,7 @@ def _parse_operation(
             deck_tribe_name is not None,
             deck_life_min is not None,
             deck_life_max is not None,
+            deck_keyword is not None,
         )):
             raise ValueError(
                 f"{source_file} card {card_id}: transform_deck_cards "
@@ -5226,6 +5297,7 @@ def _parse_operation(
             tribe_name=deck_tribe_name,
             life_min=deck_life_min,
             life_max=deck_life_max,
+            keyword=deck_keyword,
         )
     raw_cost_equals = raw.get("cost_equals")
     deck_filter_cost_expr = None
@@ -5259,6 +5331,7 @@ def _parse_operation(
         raw.get("tribe_name_filter") is not None,
         raw.get("life_min_filter") is not None,
         raw.get("life_max_filter") is not None,
+        raw.get("keyword_filter") is not None,
     ]):
         raise ValueError(
             f"{source_file} card {card_id}: deck filter fields "
@@ -5959,6 +6032,7 @@ def _parse_condition(raw: dict, source_path: str, card_id: int) -> Condition:
     cooperation_threshold_types = (
         ConditionType.CONTROLLER_COOPERATION_AT_LEAST,
         ConditionType.CONTROLLER_MAX_MANA_AT_LEAST,
+        ConditionType.CONTROLLER_MANA_AT_LEAST,
         ConditionType.OPPONENT_MAX_MANA_AT_LEAST,
         ConditionType.OPPONENT_COOPERATION_AT_LEAST,
         ConditionType.CONTROLLER_COMBO_AT_LEAST,
@@ -5966,6 +6040,10 @@ def _parse_condition(raw: dict, source_path: str, card_id: int) -> Condition:
         ConditionType.CONTROLLER_FOLLOWER_ATTACKS_THIS_TURN_AT_MOST,
         ConditionType.CONTROLLER_EARTH_SIGILS_AT_LEAST,
         ConditionType.OPPONENT_EARTH_SIGILS_AT_LEAST,
+        ConditionType.CONTROLLER_EVIDENCE_AT_LEAST,
+        ConditionType.OPPONENT_EVIDENCE_AT_LEAST,
+        ConditionType.CONTROLLER_EVIDENCE_ACTIVATED_THIS_TURN_AT_LEAST,
+        ConditionType.CONTROLLER_AMULETS_ACTIVATED_THIS_TURN_AT_LEAST,
         ConditionType.CONTROLLER_EVOLUTIONS_THIS_MATCH_AT_LEAST,
         ConditionType.OPPONENT_EVOLUTIONS_THIS_MATCH_AT_LEAST,
         ConditionType.SOURCE_FUSION_COUNT_AT_LEAST,
@@ -6229,6 +6307,10 @@ def _parse_expression(raw: dict, source_path: str, card_id: int) -> ValueExpress
             raise ValueError(
                 f"{error_prefix}: '{t.value}' requires at least one value"
             )
+    elif t is ExprType.DIVIDE_FLOOR and len(sub) < 2:
+        raise ValueError(
+            f"{error_prefix}: 'divide_floor' requires at least two values"
+        )
     elif t is ExprType.NEGATE and len(sub) != 1:
         raise ValueError(
             f"{error_prefix}: 'negate' requires exactly one value"
@@ -6256,6 +6338,8 @@ def _parse_expression(raw: dict, source_path: str, card_id: int) -> ValueExpress
                ExprType.CONTROLLER_OVERFLOW, ExprType.OPPONENT_OVERFLOW,
                ExprType.CONTROLLER_COMBO, ExprType.OPPONENT_COMBO,
                ExprType.CONTROLLER_EARTH_SIGILS, ExprType.OPPONENT_EARTH_SIGILS,
+               ExprType.CONTROLLER_EVIDENCE, ExprType.OPPONENT_EVIDENCE,
+               ExprType.CONTROLLER_MAX_HEALTH, ExprType.OPPONENT_MAX_HEALTH,
                ExprType.DISTRIBUTED_VALUE,
                *aggregate_types):
         if sub:

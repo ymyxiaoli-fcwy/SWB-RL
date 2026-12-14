@@ -1301,6 +1301,11 @@ class MatchSimulator:
             "cards_played_this_turn": player.cards_played_this_turn,
             "overflow_active": player.max_mana >= 7,
             "earth_sigils": player.earth_sigils,
+            "evidence_count": player.evidence_count,
+            "evidence_amulets_activated_this_turn": (
+                player.evidence_amulets_activated_this_turn
+            ),
+            "amulets_activated_this_turn": player.amulets_activated_this_turn,
             "leader_area_used": leader_area_used,
             "leader_area_limit": env._core.config.leader_area_limit,
             "deck_count": len(player.deck),

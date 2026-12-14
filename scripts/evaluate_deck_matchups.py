@@ -219,6 +219,22 @@ def main() -> None:
                         "action_mask_checks": mask_checks,
                         "action_mask_mismatches": mask_mismatches,
                         "illegal_actions": illegal_actions,
+                        "fusion_retry_suppressed_decisions": (
+                            learner_policy.fusion_cancel_guard.suppressed_decisions
+                            + opponent_policy.fusion_cancel_guard.suppressed_decisions
+                        ),
+                        "fusion_retry_suppressed_actions": (
+                            learner_policy.fusion_cancel_guard.suppressed_actions
+                            + opponent_policy.fusion_cancel_guard.suppressed_actions
+                        ),
+                        "empty_extra_pp_suppressed_decisions": (
+                            learner_policy.fusion_cancel_guard.extra_pp_suppressed_decisions
+                            + opponent_policy.fusion_cancel_guard.extra_pp_suppressed_decisions
+                        ),
+                        "empty_extra_pp_suppressed_actions": (
+                            learner_policy.fusion_cancel_guard.extra_pp_suppressed_actions
+                            + opponent_policy.fusion_cancel_guard.extra_pp_suppressed_actions
+                        ),
                     })
     finally:
         learner_trainer.close()

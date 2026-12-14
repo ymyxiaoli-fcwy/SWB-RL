@@ -31,6 +31,12 @@
       "test_evidence": ["tests/test_earth_rite.py", "tests/test_activate.py"]
     },
     {
+      "keyword": "证据",
+      "status": "implemented",
+      "reason": "证据是护符标记。场上按护符张数计数，本回合策动次数单独记录，consume_evidence 从最左侧证据起逐张消失，数量不足时只消费现有张数。逐卡文字仍须写入结构化规则。",
+      "test_evidence": ["tests/test_evidence_mechanic.py"]
+    },
+    {
       "keyword": "觉醒",
       "status": "placeholder",
       "reason": "最大PP派生状态、条件和表达式已实现；觉醒后的具体卡牌条款没有统一处理器，缺少结构化规则时保持可见。",

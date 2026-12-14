@@ -6,7 +6,11 @@ from enum import Enum
 from typing import TYPE_CHECKING, Any
 
 from swb.db.repository import CardDefinition
-from swb.engine.abilities import RUNTIME_UNIT_KEYWORDS, normalize_keyword_name
+from swb.engine.abilities import (
+    RUNTIME_UNIT_KEYWORDS,
+    AbilityKeyword,
+    normalize_keyword_name,
+)
 from swb.engine.emblem import EmblemDefinition
 from swb.engine.faith import FaithInstance
 from swb.engine.effects import (
@@ -568,6 +572,52 @@ class HandCard:
             raise ValueError("Only follower cards can receive hand stat modifiers")
         self.stat_modifiers.append(modifier)
 
+    def set_stats(
+        self,
+        *,
+        attack: int | None = None,
+        health: int | None = None,
+        modifier_id: int | None = None,
+    ) -> None:
+        """Set current hand attack and/or life without mutating the shared definition."""
+        if self.definition.card_type != "随从":
+            raise ValueError("Only follower cards can have hand stats set")
+        if self.definition.attack is None or self.definition.life is None:
+            return
+        if attack is None and health is None:
+            return
+        kept: list[StatModifier] = []
+        for modifier in self.stat_modifiers:
+            attack_delta = 0 if attack is not None else modifier.attack_delta
+            health_delta = 0 if health is not None else modifier.health_delta
+            if attack_delta == 0 and health_delta == 0:
+                continue
+            kept.append(replace(
+                modifier,
+                attack_delta=attack_delta,
+                health_delta=health_delta,
+            ))
+        attack_delta = (
+            0
+            if attack is None
+            else max(0, attack) - self.definition.attack
+        )
+        health_delta = (
+            0
+            if health is None
+            else max(1, health) - self.definition.life
+        )
+        if attack_delta or health_delta:
+            if modifier_id is None or modifier_id <= 0:
+                raise ValueError("set_stats requires a positive modifier_id")
+            kept.append(StatModifier(
+                modifier_id=modifier_id,
+                attack_delta=attack_delta,
+                health_delta=health_delta,
+                duration="permanent",
+            ))
+        self.stat_modifiers = kept
+
     def expire_stat_modifiers(self, duration: str, player_index: int) -> None:
         self.stat_modifiers = [
             modifier
@@ -1073,6 +1123,13 @@ class Amulet(BoardEntity):
     activated_turn: int | None = None
     pending_destroy: bool = False
 
+    def has_keyword(self, keyword: str) -> bool:
+        canonical = normalize_keyword_name(keyword)
+        return any(
+            getattr(ability, "value", str(ability)) == canonical
+            for ability in self.definition.abilities
+        )
+
 
 BoardCard = Unit | Amulet
 
@@ -1153,6 +1210,8 @@ class PlayerState:
     cards_played_this_turn: int = 0
     follower_attacks_this_turn: int = 0
     followers_destroyed_this_turn: int = 0
+    evidence_amulets_activated_this_turn: int = 0
+    amulets_activated_this_turn: int = 0
     cooperation: int = 0
     shadows: int = 0
     leader_barrier_charges: int = 0
@@ -1203,6 +1262,16 @@ class PlayerState:
             entity.earth_sigil_count
             for entity in self.board
             if isinstance(entity, Amulet)
+        )
+
+    @property
+    def evidence_count(self) -> int:
+        """Evidence amulets currently on board, one per amulet."""
+        return sum(
+            1
+            for entity in self.board
+            if isinstance(entity, Amulet)
+            and entity.has_keyword(AbilityKeyword.EVIDENCE)
         )
 
 
