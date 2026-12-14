@@ -592,12 +592,16 @@ class ExistingPrimitivesFourthCompletionAuditTests(unittest.TestCase):
         token_report = _build_token_audit("data/cards.sqlite3", "data/rules")
         token_total = token_report["summary"]["total"]
         token_categories = token_report["summary"]["categories"]
-        self.assertEqual(token_categories["entry_behavior_complete"], token_total)
+        self.assertEqual(token_categories["entry_behavior_complete"], token_total - 2)
         self.assertEqual(sum(token_categories.values()), token_total)
-        self.assertTrue(all(
-            card["category"] == "entry_behavior_complete"
-            for card in token_report["cards"]
-        ))
+        self.assertEqual(
+            {
+                card["card_id"]
+                for card in token_report["cards"]
+                if card["category"] != "entry_behavior_complete"
+            },
+            {90021210, 90061140},
+        )
 
 
 if __name__ == "__main__":

@@ -277,9 +277,9 @@
       ],
       "play_modes": [
         {
-          "id": "enhance_5",
+          "id": "enhance_6",
           "type": "enhance",
-          "cost": 5,
+          "cost": 6,
           "replace_base_operations": true,
           "operations": [
             {"kind": "summon", "target": "own_leader", "card_id": 10631110, "target_key": "storm_spawn"},

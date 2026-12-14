@@ -404,32 +404,33 @@ class OfficialSourceAndAuditTests(unittest.TestCase):
         self.assertEqual(
             report["summary"]["coverage_counts"],
             {
-                "covered_exact": 735,
-                "token_or_non_collectible": 91,
-                "supported_missing_rule": 0,
+                "covered_exact": 792,
+                "supported_missing_rule": 93,
+                "text_unclear": 2,
+                "token_or_non_collectible": 95,
             },
         )
         self.assertEqual(
             report["summary"]["clause_audit_counts"],
             {
-                "mapped_exact": 735,
+                "mapped_exact": 792,
                 "unverified_exact": 0,
                 "partial": 0,
-                "missing_rule": 0,
+                "missing_rule": 93,
                 "missing_primitive": 0,
-                "text_unclear": 0,
-                "token_separate_audit": 91,
+                "text_unclear": 2,
+                "token_separate_audit": 95,
             },
         )
         self.assertEqual(
             report["summary"]["blocker_counts"],
             {
-                "missing_rule": 0,
+                "missing_rule": 93,
                 "missing_schema": 0,
                 "missing_primitive": 0,
                 "missing_targeting": 0,
                 "timing_unclear": 0,
-                "text_unclear": 0,
+                "text_unclear": 2,
                 "external_blocker": 0,
                 "audit_unverified": 0,
             },
@@ -444,9 +445,9 @@ class OfficialSourceAndAuditTests(unittest.TestCase):
         self.assertEqual(
             token_audit["summary"]["categories"],
             {
-                "entry_behavior_complete": 91,
-                "entry_behavior_partial": 0,
-                "database_only_no_entry": 0,
+                "entry_behavior_complete": 93,
+                "entry_behavior_partial": 1,
+                "database_only_no_entry": 1,
                 "text_unclear": 0,
                 "external_blocker": 0,
             },

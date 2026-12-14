@@ -688,9 +688,10 @@ class NeutralHandDeckBanishFifteenthAuditTests(unittest.TestCase):
         self.assertEqual(
             report["summary"]["coverage_counts"],
             {
-                "covered_exact": 735,
-                "supported_missing_rule": 0,
-                "token_or_non_collectible": 91,
+                "covered_exact": 792,
+                "supported_missing_rule": 93,
+                "text_unclear": 2,
+                "token_or_non_collectible": 95,
             },
         )
         for card_id in CARD_IDS:
@@ -713,7 +714,7 @@ class NeutralHandDeckBanishFifteenthAuditTests(unittest.TestCase):
         token_audit = _build_token_audit("data/cards.sqlite3", "data/rules")
         self.assertEqual(
             token_audit["summary"]["categories"]["entry_behavior_complete"],
-            91,
+            93,
         )
 
 

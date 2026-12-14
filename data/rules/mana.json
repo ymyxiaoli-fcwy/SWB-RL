@@ -38,7 +38,7 @@
       "card_id": 10042310,
       "trigger": "play",
       "coverage": "exact",
-      "implemented_text": "使自己的能量点最大值+1。之后，若自己的能量点最大值为10，则抽取1张卡牌。",
+      "implemented_text": "使自己的能量点最大值+1。之后，若自己的能量点最大值为<nobr>10</nobr>，则抽取1张卡牌。",
       "operations": [
         {
           "kind": "change_max_mana",

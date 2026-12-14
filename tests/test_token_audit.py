@@ -19,11 +19,11 @@ class TokenAuditTests(unittest.TestCase):
         }
 
     def test_audit_covers_every_non_collectible_card_once(self):
-        self.assertEqual(self.report["summary"]["total"], 91)
-        self.assertEqual(len(self.cards), 91)
+        self.assertEqual(self.report["summary"]["total"], 95)
+        self.assertEqual(len(self.cards), 95)
         self.assertEqual(
             sum(self.report["summary"]["categories"].values()),
-            91,
+            95,
         )
         self.assertEqual(
             tuple(self.report["summary"]["categories"]),

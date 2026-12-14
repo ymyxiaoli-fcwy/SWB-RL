@@ -57,7 +57,7 @@ from tests.test_real_low_coverage_token_amulet_batch import (
 CARD_IDS = (10324110, 10514110, 10332210, 10342110, 10364110)
 SOURCE_HASHES = {
     10324110: "11b097590e3defce45cc9430528a1e285734aa3b55142ae3cd4acec48ddb668d",
-    10514110: "f9579692adc07ebe3ffec346e128c81ee50879167911cd0e247cc1ae3c06745f",
+    10514110: "540396d39ebeb4b2de781b9f50c0c2f2fdde80896df0d1c0f827d0f9152d9412",
     10332210: "9a648ea728e9c42c51386d4efc24d64582aefd5e92f2d99d19b4ca96aad808ae",
     10342110: "493a0df515d67ca5fb53c4c19153f58a93bf35b3b40d1818def186fca36b1bfc",
     10364110: "557fc6c04320034f4a5888c0754bd00b940b6ab4366365e89c202f8fcc7cffa3",
@@ -144,7 +144,7 @@ class FusionComboCostReposeSixteenthBehaviorTests(unittest.TestCase):
             [operation.kind for operation in wolfraud],
             [EffectKind.DISCARD, EffectKind.COPY_RANDOM_ENEMY_DECK_TO_HAND],
         )
-        self.assertEqual(wolfraud[1].amount, 5)
+        self.assertEqual(wolfraud[1].amount, 6)
 
         facility = self.rulebook.operations_for(10332210, Trigger.PLAY)
         self.assertEqual(facility, ())
@@ -307,6 +307,7 @@ class FusionComboCostReposeSixteenthBehaviorTests(unittest.TestCase):
             _card(996112, cost=4),
             _card(996113, cost=5),
             _card(996114, cost=6),
+            _card(996115, cost=7),
         ]
         engine.players[1].deck = list(enemy_deck)
         _enable_evolution(engine)
@@ -314,7 +315,7 @@ class FusionComboCostReposeSixteenthBehaviorTests(unittest.TestCase):
 
         self.assertEqual(
             {card.card_id for card in engine.players[0].hand},
-            {996110, 996111, 996112, 996113, 996114},
+            {996110, 996111, 996112, 996113, 996114, 996115},
         )
         self.assertEqual(
             [card.card_id for card in engine.players[1].deck],
@@ -334,12 +335,28 @@ class FusionComboCostReposeSixteenthBehaviorTests(unittest.TestCase):
             if event.type is EventType.CARD_ADDED_TO_HAND
             and event.metadata.get("copied_from_zone") == "enemy_deck"
         ]
-        self.assertEqual(len(copy_events), 5)
+        self.assertEqual(len(copy_events), 6)
         self.assertTrue(all(
             event.metadata["exact_copy"]
             and not event.metadata["revealed"]
             for event in copy_events
         ))
+        engine.assert_invariants()
+
+    def test_wolfraud_super_evolve_reduces_the_copied_cards_by_one(self):
+        engine = self.fresh(seed=11)
+        source = _put_unit(engine, 0, self.repository.get(10514110))
+        engine.players[1].deck = [
+            _card(996110, cost=8),
+            _card(996111, cost=3),
+        ]
+        _enable_super_evolution(engine)
+        engine.apply(SuperEvolve(0, source.entity_id))
+        costs = {
+            card.card_id: card.current_cost
+            for card in engine.players[0].hand
+        }
+        self.assertEqual(costs, {996110: 7, 996111: 2})
         engine.assert_invariants()
 
     def test_wolfraud_empty_enemy_deck_skips_rng_and_copy_respects_hand_capacity(self):
@@ -687,7 +704,7 @@ class FusionComboCostReposeSixteenthAuditTests(unittest.TestCase):
         }
         expected_english = {
             10324110: "differently named cards",
-            10514110: "exact copy each of 5 random cards",
+            10514110: "exact copy each of 6 random cards",
             10332210: "cost has been changed",
             10342110: "fully restore the defense",
             10364110: "Set the attack of all enemy followers",
@@ -704,7 +721,7 @@ class FusionComboCostReposeSixteenthAuditTests(unittest.TestCase):
             10514110: [],
             10332210: [],
             10342110: [],
-            10364110: [(10364110, "安息的继承者·妃花")],
+            10364110: [],
         }
         with closing(sqlite3.connect("data/cards.sqlite3")) as connection:
             source_map = _load_source_text_map(connection)
@@ -778,9 +795,10 @@ class FusionComboCostReposeSixteenthAuditTests(unittest.TestCase):
         self.assertEqual(
             report["summary"]["coverage_counts"],
             {
-                "covered_exact": 735,
-                "supported_missing_rule": 0,
-                "token_or_non_collectible": 91,
+                "covered_exact": 792,
+                "supported_missing_rule": 93,
+                "text_unclear": 2,
+                "token_or_non_collectible": 95,
             },
         )
         for card_id in CARD_IDS:
@@ -803,7 +821,7 @@ class FusionComboCostReposeSixteenthAuditTests(unittest.TestCase):
         token_audit = _build_token_audit("data/cards.sqlite3", "data/rules")
         self.assertEqual(
             token_audit["summary"]["categories"]["entry_behavior_complete"],
-            91,
+            93,
         )
 
 

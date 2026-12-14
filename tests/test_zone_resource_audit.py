@@ -797,9 +797,9 @@ class ObservationZoneTests(unittest.TestCase):
 class ZoneResourceReportTests(unittest.TestCase):
     def test_full_pool_zone_resource_report_has_zero_failures(self):
         report = build_report()
-        self.assertEqual(report["scope"]["card_count"], 826)
-        self.assertEqual(report["scope"]["collectible_card_count"], 735)
-        self.assertEqual(report["scope"]["generated_card_count"], 91)
+        self.assertEqual(report["scope"]["card_count"], 982)
+        self.assertEqual(report["scope"]["collectible_card_count"], 887)
+        self.assertEqual(report["scope"]["generated_card_count"], 95)
         self.assertEqual(report["scope"]["training_closure_card_count"], 147)
         self.assertTrue(report["summary"]["passed"], report["summary"]["failures"])
         self.assertEqual(report["summary"]["failure_count"], 0)

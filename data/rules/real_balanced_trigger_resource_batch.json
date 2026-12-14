@@ -264,6 +264,19 @@
       ]
     },
     {
+      "card_id": 10533110,
+      "trigger": "super_evolve",
+      "operations": [
+        {
+          "kind": "add_keyword",
+          "target": "own_unit",
+          "keyword": "疾驰",
+          "target_tribe_name_filter": "巨像",
+          "requires_target": true
+        }
+      ]
+    },
+    {
       "card_id": 10542110,
       "trigger": "fanfare",
       "operations": [

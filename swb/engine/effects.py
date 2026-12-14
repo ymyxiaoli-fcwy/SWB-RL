@@ -244,6 +244,7 @@ class EffectKind(str, Enum):
     COPY_RANDOM_ENEMY_DECK_TO_HAND = (
         "copy_random_enemy_deck_to_hand"
     )
+    ADJUST_LAST_ADDED_HAND_COST = "adjust_last_added_hand_cost"
     COPY_LEFTMOST_HAND_TO_HAND = "copy_leftmost_hand_to_hand"
     GAIN_EMBLEM = "gain_emblem"
     ADD_EMBLEM = "add_emblem"

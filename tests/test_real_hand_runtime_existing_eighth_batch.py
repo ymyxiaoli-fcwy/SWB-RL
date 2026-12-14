@@ -567,7 +567,7 @@ class HandRuntimeEighthDatabaseAuditTests(unittest.TestCase):
         token_audit = _build_token_audit("data/cards.sqlite3", "data/rules")
         self.assertEqual(
             token_audit["summary"]["categories"]["entry_behavior_complete"],
-            91,
+            93,
         )
         for token_id in (90021120, 90071110):
             token = next(

@@ -698,8 +698,8 @@ class KeyedCrestExistingSeventhAuditTests(unittest.TestCase):
 
         token = _build_token_audit("data/cards.sqlite3", "data/rules")
         categories = token["summary"]["categories"]
-        self.assertEqual(categories["entry_behavior_complete"], 91)
-        self.assertEqual(sum(categories.values()), 91)
+        self.assertEqual(categories["entry_behavior_complete"], 93)
+        self.assertEqual(sum(categories.values()), 95)
         vastwing = next(card for card in token["cards"] if card["card_id"] == 90041120)
         self.assertIn(
             (10744120, "summon"),

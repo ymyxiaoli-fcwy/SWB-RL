@@ -665,9 +665,10 @@ class RandomSameNameCostThirteenthAuditTests(unittest.TestCase):
         self.assertEqual(
             report["summary"]["coverage_counts"],
             {
-                "covered_exact": 735,
-                "supported_missing_rule": 0,
-                "token_or_non_collectible": 91,
+                "covered_exact": 792,
+                "supported_missing_rule": 93,
+                "text_unclear": 2,
+                "token_or_non_collectible": 95,
             },
         )
         for card_id in CARD_IDS:
@@ -702,7 +703,7 @@ class RandomSameNameCostThirteenthAuditTests(unittest.TestCase):
         token_audit = _build_token_audit("data/cards.sqlite3", "data/rules")
         self.assertEqual(
             token_audit["summary"]["categories"]["entry_behavior_complete"],
-            91,
+            93,
         )
         for token_id in (90071120, 90031110):
             token = next(

@@ -363,11 +363,9 @@
                     "target_card_id_filter": 10631110
                 },
                 {
-                    "kind": "draw_filtered",
+                    "kind": "draw",
                     "target": "own_leader",
-                    "amount": 2,
-                    "card_type_filter": "随从",
-                    "class_id_filter": 3
+                    "amount": 2
                 }
             ]
         },

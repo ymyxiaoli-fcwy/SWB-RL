@@ -3923,6 +3923,7 @@ def _parse_operation(
     if kind in {
         EffectKind.CHANGE_COST,
         EffectKind.CHANGE_DECK_COST,
+        EffectKind.ADJUST_LAST_ADDED_HAND_COST,
         EffectKind.COPY_TO_HAND,
     } or (
         kind in {EffectKind.TRANSFORM, EffectKind.ADD_CARD}
@@ -3964,6 +3965,26 @@ def _parse_operation(
             "valid for add_leader_damage_modifier"
         )
 
+    if kind is EffectKind.ADJUST_LAST_ADDED_HAND_COST:
+        if target is not TargetKind.OWN_LEADER:
+            raise ValueError(
+                f"{source_file}/target card {card_id}: "
+                "adjust_last_added_hand_cost requires target 'own_leader'"
+            )
+        if mode is not CostChangeMode.ADD:
+            raise ValueError(
+                f"{source_file}/mode card {card_id}: "
+                "adjust_last_added_hand_cost requires mode 'add'"
+            )
+        if (
+            isinstance(raw_amount, bool)
+            or not isinstance(raw_amount, int)
+            or raw_amount == 0
+        ):
+            raise ValueError(
+                f"{source_file}/amount card {card_id}: "
+                "adjust_last_added_hand_cost requires a non-zero integer amount"
+            )
     if kind is EffectKind.CHANGE_DECK_COST:
         if target is not TargetKind.OWN_LEADER:
             raise ValueError(

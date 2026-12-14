@@ -195,7 +195,7 @@
     },
     {
       "card_id": 10042310,
-      "source_text_sha256": "6804b27e53e05984fb13259101cfa98268abcb71d233ceb9775ebed245055864",
+      "source_text_sha256": "d8dabcebb8c732151487475e1033bfc2003e3ea657bfc9f4d7d8800fc162c63b",
       "test_evidence": [
         "tests/test_mana_resources.py"
       ]
@@ -1486,7 +1486,7 @@
       "coverage": "exact",
       "implemented_text": "选择自己的战场上的1个『天晶魔手』，破坏该随从。抽取2张巫师·随从。",
       "rule_version": 1,
-      "source_text_sha256": "b8d5d16783735903b97418e050ac9b7184c9cbadd94039d5b33c215a910d8ed9",
+      "source_text_sha256": "1b677c1384087c4fec6de9bbb60bee8e96c6a3a1f54f0cf06391c70b5018a7c0",
       "test_evidence": [
         "tests/test_real_card_rules_batch.py"
       ],
@@ -2820,7 +2820,7 @@
       "coverage": "exact",
       "implemented_text": "使对手的战场上的随机1个攻击力最大的随从-10/-10。【爆能强化_6】召唤3个『异形』。",
       "rule_version": 1,
-      "source_text_sha256": "1b5be70d3578dfda535dff298f89b32dca641beb5cfc4efb46720a0c5af5c93f",
+      "source_text_sha256": "8a39ab1419035a31a2981adac416eed3ed5c135211cf3816ab64a948a5b337b9",
       "test_evidence": ["tests/test_real_extreme_candidate_batch.py"],
       "notes": "The permanent debuff selects only a seeded highest-attack tie and clamps attack at zero; Enhance six appends three exact Rush Token summons subject to board capacity."
     },
@@ -5185,7 +5185,7 @@
       "coverage": "exact",
       "implemented_text": "【入场曲】将随机1张与本次对战中被破坏的自己的创造物·随从同名的卡牌以非公开形式加入手牌。",
       "rule_version": 1,
-      "source_text_sha256": "a8589b276cd37c67a932fa83e59bce8e52ac1e881c3cf52be3d6ba604f696f33",
+      "source_text_sha256": "6d137161330059f837e21cada1d31e7d9bcb091aa79be09d150d5e7b2362e886",
       "test_evidence": ["tests/test_real_destroyed_history_source_cost_batch.py"],
       "notes": "Destroyed-follower history is filtered to allied Artifact followers before seeded instance selection; non-Artifact history is excluded and the copied identity remains hidden from the opponent observation."
     },
@@ -5734,7 +5734,7 @@
       "coverage": "exact",
       "implemented_text": "选择召唤1个水晶魔物并使其+1/+0及获得疾驰，或召唤2个水晶魔物并使它们+1/+0；增幅5改为依次执行全部模式。",
       "rule_version": 1,
-      "source_text_sha256": "63d2a9136076b0a12cf1c02ee4b889fabf6b37f6a72218f5193dc589e54d491c",
+      "source_text_sha256": "c2211b05b5d0b5e3a280944c5615f06f049972b766f71a2b676acc7c9ccafffa",
       "test_evidence": ["tests/test_real_spell_amulet_crest_batch.py"],
       "notes": "普通模式、增幅全部模式、引用卡生产链、输出绑定、突进/疾驰和战场容量均有直接测试。"
     },
@@ -5986,7 +5986,7 @@
       "coverage": "exact",
       "implemented_text": "【入场曲】召唤2个守护巨像；每当己方巨像 Trait 随从进入战场，以【土之秘术_1】使其进化。",
       "rule_version": 1,
-      "source_text_sha256": "e6937d03ed1561127bde505624300d02acc33ebf81c117935d1b0f5bf6b352e4",
+      "source_text_sha256": "a0191ca381e9fcc850d370f748ce749f92df318a07d842c6031014040ffb1f9c",
       "test_evidence": ["tests/test_real_balanced_trigger_resource_batch.py"],
       "notes": "双 Token 生产、巨像 Trait 入场监听、每个实体独立支付土片、资源充足及仅够一次的路径均有直接测试。"
     },
@@ -6265,7 +6265,7 @@
       "coverage": "exact",
       "implemented_text": "【模式】选择本体超进化、对所有敌方随从造成4点伤害或回复主战者4点；【爆能强化_9】改为依序发动全部能力。",
       "rule_version": 1,
-      "source_text_sha256": "aefaa6d85b5d9a12bdac67499f970e2a18887d15bcba693b9e642f0ecf17d16d",
+      "source_text_sha256": "1861f4b97c418b56b9f211564fd76e1c333c030a59e52f06a999da39b2be9c41",
       "test_evidence": ["tests/test_real_crest_token_activation_exact_batch.py"],
       "notes": "三种选择、爆能替换为全部效果、效果超进化、全体伤害、治疗和 RL 模式/选择掩码均有直接测试。"
     },
@@ -6472,7 +6472,7 @@
       "coverage": "exact",
       "implemented_text": "【入场曲】随机将1张本对战中已被破坏的己方随从同名卡加入手牌；【进化时】再次发动同一入场曲。",
       "rule_version": 1,
-      "source_text_sha256": "0540d93eca308f58dfe315bf79fb298d3854584bbbfa6ffa61c361bbaebe9a02",
+      "source_text_sha256": "30bac56f301bad1c09bbb00c5397f4edc05bae86a329990926c45142b9be734e",
       "test_evidence": ["tests/test_real_existing_primitives_second_completion_batch.py"],
       "notes": "已破坏历史池、固定种子随机、无历史、入场/进化重复、对手观察隐私均有直接测试。"
     },
@@ -6751,7 +6751,7 @@
       "coverage": "exact",
       "implemented_text": "【入场曲】召唤大海虎鲸；【进化时】选择并舍弃1张手牌后获得纹章；己方海洋随从攻击时本回合+1/+0，且己方每回合首次触发时将1张大海虎鲸加入手牌。",
       "rule_version": 1,
-      "source_text_sha256": "abf4fc74c773b0acab2682ac51929ce7f6f9d873895af60bffb405b34fad21d4",
+      "source_text_sha256": "c1dd478deea73a0d412e96228e466f1b2ccaac0d394cc8a6d3ead6ace245cc36",
       "test_evidence": ["tests/test_real_listener_condition_output_binding_sixth_batch.py"],
       "notes": "关联Token召唤、舍弃选择与非法不变性、纹章独立存续、每次攻击临时增攻、每回合一次加牌、手牌容量和行动掩码均有直接测试。"
     },
@@ -7225,7 +7225,7 @@
     {
       "card_id": 10514110,
       "rule_version": 1,
-      "source_text_sha256": "f9579692adc07ebe3ffec346e128c81ee50879167911cd0e247cc1ae3c06745f",
+      "source_text_sha256": "540396d39ebeb4b2de781b9f50c0c2f2fdde80896df0d1c0f827d0f9152d9412",
       "test_evidence": ["tests/test_real_fusion_combo_cost_repose_sixteenth_batch.py"],
       "notes": "入场连击包含当前使用、进化舍弃全部手牌、敌方牌库五张物理卡无放回随机精确复制、费用修正使用新ID继承、非公开事件、空牌库不消耗随机数和手牌容量溢出均有直接测试。"
     },

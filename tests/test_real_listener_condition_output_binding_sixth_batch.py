@@ -42,7 +42,7 @@ CARD_IDS = (
 SOURCE_HASHES = {
     10363110: "dbddc8894b5bf8e8b58210e780714dfb5e94de478818cc0fb2ad96823465d5c9",
     10454110: "4ce06718c8798a47c7beaf2516260d87135695e339fa072fa4e5d128ac929c82",
-    10544120: "abf4fc74c773b0acab2682ac51929ce7f6f9d873895af60bffb405b34fad21d4",
+    10544120: "c1dd478deea73a0d412e96228e466f1b2ccaac0d394cc8a6d3ead6ace245cc36",
     10553110: "56d3c2febbebe1a28f50218f635c9acca5070d53f34e6dc281d169d5a0b653e9",
     10744110: "188e5cdd98e6e43262ac69791405a9515d399e5229d5981bb2bc2ea423d89c4b",
     10843110: "1c132af6507a49c2efea1b764805b1f105fc1676646abe6409aae12d6d2ef915",
@@ -304,6 +304,9 @@ class ListenerConditionOutputBindingSixthBehaviorTests(unittest.TestCase):
         source = _play(engine, self.repository, 10544120)
         discard = _put_hand(engine, _card(995201, card_type="法术", attack=None, life=None))
         _enable_evolution(engine)
+        engine.players[0].mana = 5
+        engine.players[0].max_mana = 5
+        max_mana_before = engine.players[0].max_mana
         engine.apply(Evolve(0, source.entity_id))
         self.assertIsNotNone(engine.state.pending_choice)
         before = engine.deterministic_fingerprint()
@@ -311,6 +314,7 @@ class ListenerConditionOutputBindingSixthBehaviorTests(unittest.TestCase):
             engine.apply(Choose(0, "entity:999999"))
         self.assertEqual(engine.deterministic_fingerprint(), before)
         _choose_entity(engine, discard.entity_id)
+        self.assertEqual(engine.players[0].max_mana, max_mana_before + 1)
         self.assertEqual(
             [emblem.emblem_id for emblem in engine.players[0].emblems],
             ["yube_crestpetal"],
@@ -521,11 +525,11 @@ class ListenerConditionOutputBindingSixthAuditTests(unittest.TestCase):
         expected_references = {
             10363110: (),
             10454110: (),
-            10544120: (90041130,),
-            10553110: (90051110,),
+            10544120: (),
+            10553110: (),
             10744110: (),
             10843110: (),
-            10851130: (90051120,),
+            10851130: (),
         }
         expected_modes = {
             10363110: ("Countdown", "didn't attack", "4 defense"),
@@ -597,8 +601,8 @@ class ListenerConditionOutputBindingSixthAuditTests(unittest.TestCase):
 
         token_report = _build_token_audit("data/cards.sqlite3", "data/rules")
         categories = token_report["summary"]["categories"]
-        self.assertEqual(categories["entry_behavior_complete"], 91)
-        self.assertEqual(sum(categories.values()), 91)
+        self.assertEqual(categories["entry_behavior_complete"], 93)
+        self.assertEqual(sum(categories.values()), 95)
         tokens = {entry["card_id"]: entry for entry in token_report["cards"]}
         expected = {
             90041130: {(10544120, "summon"), (10544120, "add_card")},

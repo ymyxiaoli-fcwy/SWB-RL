@@ -435,6 +435,7 @@ class GameEngine:
         # deliberately engine-owned so every adapter can key derived caches
         # without depending on RL action identifiers.
         self._state_version: int = 0
+        self._last_added_hand_ids: list[int] = []
         self.logs: list[str] = []
         self.event_history: list[GameEvent] = []
         self._active_transition_events: list[GameEvent] | None = None
@@ -1115,6 +1116,7 @@ class GameEngine:
         return clone
 
     def reset(self, *, seed: int | None = None) -> GameState:
+        self._last_added_hand_ids = []
         if seed is not None:
             self.random.seed(seed)
         first_player = (
@@ -7402,6 +7404,7 @@ class GameEngine:
         else:
             player.evolution_points -= 1
         player.evolved_this_turn = True
+        self._last_added_hand_ids = []
         self._apply_evolution_state(
             unit,
             self.current_player,
@@ -9709,6 +9712,8 @@ class GameEngine:
             self._execute_add_leader_damage_modifier(effect, frame)
         elif effect.kind is EffectKind.CHANGE_COST:
             self._execute_change_cost(effect, frame, target_id)
+        elif effect.kind is EffectKind.ADJUST_LAST_ADDED_HAND_COST:
+            self._execute_adjust_last_added_hand_cost(effect, frame)
         elif effect.kind is EffectKind.CHANGE_DECK_COST:
             self._execute_change_deck_cost(effect, frame)
         elif effect.kind is EffectKind.BUFF_DECK_CARDS:
@@ -10397,6 +10402,16 @@ class GameEngine:
             f"{target.definition.name} 获得回合结束能力",
         )
 
+    def _execute_adjust_last_added_hand_cost(
+        self,
+        effect: EffectOperation,
+        frame: EffectFrame,
+    ) -> None:
+        if effect.mode is None:
+            raise IllegalCommand("ADJUST_LAST_ADDED_HAND_COST requires a mode")
+        for entity_id in list(self._last_added_hand_ids):
+            self._execute_change_cost(effect, frame, entity_id)
+
     def _execute_change_cost(
         self,
         effect: EffectOperation,
@@ -10959,6 +10974,7 @@ class GameEngine:
                 origin=origin,
                 source_origin=CardOrigin.DECK,
             )
+            self._last_added_hand_ids.append(copied.entity_id)
             if isinstance(raw_card, DeckCard):
                 copied.cost_modifiers = [
                     replace(

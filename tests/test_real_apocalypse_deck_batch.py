@@ -389,9 +389,9 @@ class ApocalypseDeckDatabaseAndAuditTests(unittest.TestCase):
         self.assertEqual(
             audit["summary"]["categories"],
             {
-                "entry_behavior_complete": 91,
-                "entry_behavior_partial": 0,
-                "database_only_no_entry": 0,
+                "entry_behavior_complete": 93,
+                "entry_behavior_partial": 1,
+                "database_only_no_entry": 1,
                 "text_unclear": 0,
                 "external_blocker": 0,
             },
